@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -28,26 +28,33 @@ import com.example.jetnews.model.PostAuthor
 import com.example.jetnews.model.PostsFeed
 import com.example.jetnews.model.Publication
 
-/**
+/*
  * Define hardcoded posts to avoid handling any non-ui operations.
  */
 
+/** Pietro Maggi's author profile for the module-path configuration article. */
 val pietro = PostAuthor("Pietro Maggi", "https://medium.com/@pmaggi")
+/** Manuel Vivo's author profile for the Dagger and Kotlin article. */
 val manuel = PostAuthor("Manuel Vivo", "https://medium.com/@manuelvicnt")
+/** Florina Muntenescu's author profile shared by the Kotlin refactoring and collections articles. */
 val florina = PostAuthor(
     "Florina Muntenescu",
     "https://medium.com/@florina.muntenescu"
 )
+/** Jose Alcérreca's author profile for the locale-change and ViewModel article. */
 val jose =
     PostAuthor("Jose Alcérreca", "https://medium.com/@JoseAlcerreca")
 
+/** Android Studio Team's author profile for the logo-redesign article. */
 val androidstudioteam =
     PostAuthor("Android Studio Team", "https://twitter.com/androidstudio")
 
+/** Android Developers publication identity shared by the sample posts. */
 val publication = Publication(
     "Android Developers",
     "https://cdn-images-1.medium.com/max/258/1*u7oZc2_5mrkcFaxkXEyfYA@2x.png"
 )
+/** Ordered body paragraphs and inline markup for the module-path configuration article. */
 val paragraphsPost1 = listOf(
     Paragraph(
         ParagraphType.Text,
@@ -187,6 +194,7 @@ val paragraphsPost1 = listOf(
     )
 )
 
+/** Ordered body paragraphs and inline markup for the Dagger and Kotlin article. */
 val paragraphsPost2 = listOf(
     Paragraph(
         ParagraphType.Text,
@@ -463,6 +471,7 @@ val paragraphsPost2 = listOf(
     )
 )
 
+/** Ordered body paragraphs and inline markup for the idiomatic Kotlin refactoring article. */
 val paragraphsPost3 = listOf(
     Paragraph(
         ParagraphType.Text,
@@ -548,6 +557,7 @@ val paragraphsPost3 = listOf(
     )
 )
 
+/** Ordered body paragraphs and inline markup for the locale-change and ViewModel article. */
 val paragraphsPost4 = listOf(
     Paragraph(
         ParagraphType.Text,
@@ -640,6 +650,7 @@ val paragraphsPost4 = listOf(
     )
 )
 
+/** Ordered body paragraphs and inline markup comparing Kotlin collections and sequences. */
 val paragraphsPost5 = listOf(
     Paragraph(
         ParagraphType.Text,
@@ -937,6 +948,7 @@ val paragraphsPost5 = listOf(
     )
 )
 
+/** Ordered body paragraphs and inline markup for the Android Studio logo-redesign case study. */
 val paragraphsPost6 = listOf(
     Paragraph(
         ParagraphType.Text,
@@ -1084,6 +1096,7 @@ val paragraphsPost6 = listOf(
     )
 )
 
+/** Sample article about configuring Android module paths, credited to [pietro]. */
 val post1 = Post(
     id = "dc523f0ed25c",
     title = "A Little Thing about Android Module Paths",
@@ -1102,6 +1115,7 @@ val post1 = Post(
     imageThumbUrl = "https://picsum.photos/600/300"
 )
 
+/** Sample article about Dagger gotchas and optimizations in Kotlin, credited to [manuel]. */
 val post2 = Post(
     id = "7446d8dfd7dc",
     title = "Dagger in Kotlin: Gotchas and Optimizations",
@@ -1120,6 +1134,7 @@ val post2 = Post(
     imageThumbUrl = "https://picsum.photos/600/300"
 )
 
+/** Sample article about refactoring Java into idiomatic Kotlin, credited to [florina]. */
 val post3 = Post(
     id = "ac552dcc1741",
     title = "From Java Programming Language to Kotlin — the idiomatic way",
@@ -1138,6 +1153,7 @@ val post3 = Post(
     imageThumbUrl = "https://picsum.photos/600/300"
 )
 
+/** Sample article about locale changes and the AndroidViewModel antipattern, credited to [jose]. */
 val post4 = Post(
     id = "84eb677660d9",
     title = "Locale changes and the AndroidViewModel antipattern",
@@ -1156,6 +1172,7 @@ val post4 = Post(
     imageThumbUrl = "https://picsum.photos/600/300"
 )
 
+/** Sample article comparing eager collections and lazy sequences in Kotlin, credited to [florina]. */
 val post5 = Post(
     id = "55db18283aca",
     title = "Collections and sequences in Kotlin",
@@ -1174,6 +1191,7 @@ val post5 = Post(
     imageThumbUrl = "https://picsum.photos/600/300"
 )
 
+/** Sample Android Studio logo-redesign case study, credited to [androidstudioteam]. */
 val post6 = Post(
     id = "55db18283ac0",
     title = "Redesigning the Android Studio Logo",
@@ -1192,6 +1210,11 @@ val post6 = Post(
     imageThumbUrl = "https://picsum.photos/600/300"
 )
 
+/**
+ * Sample feed used by the fake posts repository and UI previews.
+ * Groups the sample articles into highlighted, recommended, popular, and recent sections,
+ * with some articles reused or copied under distinct IDs across sections.
+ */
 val posts: PostsFeed =
     PostsFeed(
         highlightedPost = post6,

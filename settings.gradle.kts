@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -38,5 +38,6 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "JetNews"
-include(":app")
+include(":app", ":api-docs")
+project(":api-docs").projectDir = file("tools/api-docs")
 

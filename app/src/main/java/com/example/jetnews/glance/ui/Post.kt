@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -59,8 +59,27 @@ import com.example.jetnews.glance.ui.theme.JetnewsGlanceTextStyles
 import com.example.jetnews.model.Post
 import com.example.jetnews.ui.MainActivity
 
-enum class PostLayout { HORIZONTAL_SMALL, HORIZONTAL_LARGE, VERTICAL }
+/** Arrangements of an article's image, description, and bookmark control in the widget. */
+enum class PostLayout {
+    /** A row with an 80 dp square thumbnail beside the article description. */
+    HORIZONTAL_SMALL,
 
+    /** A row with the full article image displayed at 250 dp width beside the description. */
+    HORIZONTAL_LARGE,
+
+    /** A column with the full article image above the description and bookmark control. */
+    VERTICAL
+}
+
+/**
+ * Chooses an article layout using only the available widget width.
+ * Widths up to 300 dp use [PostLayout.VERTICAL],
+ * widths above 300 dp through 700 dp use [PostLayout.HORIZONTAL_SMALL],
+ * and wider widgets use [PostLayout.HORIZONTAL_LARGE].
+ *
+ * @receiver Available widget dimensions; height does not affect the selection.
+ * @return The article arrangement for the available width.
+ */
 fun DpSize.toPostLayout(): PostLayout {
     return when {
         (this.width <= 300.dp) -> PostLayout.VERTICAL
@@ -69,6 +88,15 @@ fun DpSize.toPostLayout(): PostLayout {
     }
 }
 
+/**
+ * Loads an image through the context's Coil image loader and returns its bitmap.
+ * The request must produce a [BitmapDrawable];
+ * failed requests and non-bitmap results have no fallback.
+ *
+ * @param imageUrl URL of the image to load.
+ * @param context Context used to create the request and obtain the image loader.
+ * @return The bitmap from the loaded drawable, not a Glance [ImageProvider].
+ */
 suspend fun getImageProvider(
     imageUrl: String,
     context: Context
@@ -94,6 +122,16 @@ private fun openPostDetails(context: Context, post: Post): Action {
     )
 }
 
+/**
+ * Displays an article in the requested widget layout with a bookmark control.
+ * Tapping the article opens its details in the app.
+ *
+ * @param post Article whose image, title, and metadata are displayed.
+ * @param bookmarks IDs of currently bookmarked articles.
+ * @param onToggleBookmark Callback receiving the article ID when its bookmark control is tapped.
+ * @param modifier Modifiers applied to the article's outer row or column.
+ * @param postLayout Arrangement of the image, description, and bookmark control.
+ */
 @Composable
 fun Post(
     post: Post,
@@ -127,6 +165,17 @@ fun Post(
     }
 }
 
+/**
+ * Displays an article image, description, and bookmark control in a row.
+ * Tapping the article opens its details in the app.
+ *
+ * @param post Article to display.
+ * @param bookmarks IDs of currently bookmarked articles.
+ * @param onToggleBookmark Callback receiving the article ID when its bookmark control is tapped.
+ * @param modifier Modifiers applied to the outer row.
+ * @param showImageThumbnail Whether to use the thumbnail URL in an 80 dp square.
+ * When false, the full image URL is used with a width of 250 dp instead.
+ */
 @Composable
 fun HorizontalPost(
     post: Post,
@@ -183,6 +232,15 @@ fun HorizontalPost(
     }
 }
 
+/**
+ * Displays an article's full-width image above its description and bookmark control.
+ * Tapping the article opens its details in the app.
+ *
+ * @param post Article to display.
+ * @param bookmarks IDs of currently bookmarked articles.
+ * @param onToggleBookmark Callback receiving the article ID when its bookmark control is tapped.
+ * @param modifier Modifiers applied to the outer column.
+ */
 @Composable
 fun VerticalPost(
     post: Post,
@@ -226,6 +284,14 @@ fun VerticalPost(
     }
 }
 
+/**
+ * Displays a bookmark icon that requests a bookmark-state toggle when tapped.
+ * The caller is responsible for updating and supplying the bookmark state.
+ *
+ * @param id Article ID passed to [onToggleBookmark].
+ * @param isBookmarked Whether to show the filled bookmark icon.
+ * @param onToggleBookmark Callback receiving [id] when the icon is tapped.
+ */
 @Composable
 fun BookmarkButton(id: String, isBookmarked: Boolean, onToggleBookmark: (String) -> Unit) {
     Image(
@@ -242,6 +308,13 @@ fun BookmarkButton(id: String, isBookmarked: Boolean, onToggleBookmark: (String)
     )
 }
 
+/**
+ * Displays a decorative article bitmap with 5 dp rounded corners and no content description.
+ *
+ * @param image Bitmap to display.
+ * @param contentScale Scaling applied within the image bounds; defaults to cropping.
+ * @param modifier Modifiers controlling the image's size and placement.
+ */
 @Composable
 fun PostImage(
     image: Bitmap,
@@ -256,6 +329,14 @@ fun PostImage(
     )
 }
 
+/**
+ * Displays an article title on at most three lines with metadata below it.
+ * Both use the widget theme's foreground color for the background surface.
+ *
+ * @param title Article headline.
+ * @param metadata Formatted article metadata, such as author and reading time.
+ * @param modifier Modifiers applied to the description column.
+ */
 @Composable
 fun PostDescription(title: String, metadata: String, modifier: GlanceModifier) {
     Column(modifier = modifier) {

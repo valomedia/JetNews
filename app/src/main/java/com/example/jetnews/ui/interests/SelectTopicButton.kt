@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -35,6 +35,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.jetnews.ui.theme.JetnewsTheme
 
+/**
+ * Displays a circular add or check indicator for a topic's selection state.
+ * The parent handles toggling and accessibility semantics.
+ *
+ * @param modifier Modifier applied to the indicator surface.
+ * @param selected Whether to show the selected check icon instead of the add icon.
+ */
 @Composable
 fun SelectTopicButton(
     modifier: Modifier = Modifier,
@@ -71,6 +78,9 @@ fun SelectTopicButton(
     }
 }
 
+/**
+ * Previews the unselected topic indicator in light and dark themes.
+ */
 @Preview("Off")
 @Preview("Off (dark)", uiMode = UI_MODE_NIGHT_YES)
 @Composable
@@ -80,6 +90,9 @@ fun SelectTopicButtonPreviewOff() {
     )
 }
 
+/**
+ * Previews the selected topic indicator in light and dark themes.
+ */
 @Preview("On")
 @Preview("On (dark)", uiMode = UI_MODE_NIGHT_YES)
 @Composable

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -46,6 +46,12 @@ import com.example.jetnews.utils.CompletePreviews
 //coil does not support loading async images in previews as of version 2.7.0, it apparently does so in version 3.0.0-alpha07
 
 
+/**
+ * Displays the highlighted [post] with a large image, title, author and reading metadata.
+ * Uses a local image in previews and as the remote image's placeholder and error fallback.
+ *
+ * @param modifier Modifier applied to the card column, including any click handling.
+ */
 @Composable
 fun PostCardTop(post: Post, modifier: Modifier = Modifier) {
     // TUTORIAL CONTENT STARTS HERE
@@ -103,7 +109,8 @@ fun PostCardTop(post: Post, modifier: Modifier = Modifier) {
 // TUTORIAL CONTENT ENDS HERE
 
 /**
- * Preview of the [PostCardTop] composable. Fake data is passed into the composable.
+ * Preview of the [PostCardTop] composable.
+ * Fake data is passed into the composable.
  *
  * Learn more about Preview features in the [documentation](https://d.android.com/jetpack/compose/tooling#preview)
  */
@@ -118,6 +125,7 @@ fun PostCardTopPreview() {
 }
 
 /**
+ * Previews [PostCardTop] with sample data across the [CompletePreviews] configurations.
  * These previews will only show up on Android Studio Dolphin and later.
  * They showcase a feature called Multipreview Annotations.
  *

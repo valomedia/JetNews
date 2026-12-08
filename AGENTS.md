@@ -7,7 +7,8 @@ These instructions apply to the whole repository.
 ## Project overview
 
 JetNews is an Android sample news reader built with Jetpack Compose.
-The single Gradle module is `:app`, with package root `com.example.jetnews`.
+The Android module is `:app`, with package root `com.example.jetnews`.
+The JVM-only `:api-docs` module in `tools/api-docs` contains the strict Dokka plugin and its tests.
 
 Key entry points:
 
@@ -53,7 +54,8 @@ Do not commit the wrapper jar or the `gradlew` scripts; `.gitignore` excludes th
 
 ## Android and Kotlin conventions
 
-The project uses Android Gradle Plugin `8.13.1`, Kotlin `2.2.21`, Java toolchain `17`, and Compose.
+The project uses Android Gradle Plugin `8.13.2`, Kotlin `2.2.21`, Java toolchain `17`, and Compose.
+SDK 37 is explicitly selected with `compileSdkMinor = 0` because it is published as `android-37.0`.
 `gradle.properties` sets `kotlin.code.style=official`.
 Follow the existing Kotlin formatting and Compose patterns in nearby files.
 
@@ -81,6 +83,33 @@ Robolectric configuration lives in `app/src/test/resources/robolectric.propertie
 `settings.gradle.kts` can use `COMPOSE_SNAPSHOT_ID` to add an AndroidX snapshot repository.
 Release signing in `app/build.gradle.kts` reads local debug keystore defaults or environment variables.
 Do not add secret values or private keystores to the repository.
+
+## API documentation
+
+- Install the tracked hook with `./scripts/install-git-hooks`.
+  It refuses conflicting hook configurations and executable non-sample hooks
+  in the default hook directory, since `core.hooksPath` redirects every hook.
+- Export `ANDROID_HOME` or `ANDROID_SDK_ROOT` for commits.
+  The hook does not copy untracked `local.properties` into its staged snapshot.
+- Run `./scripts/generate-api-docs` to validate KDoc and regenerate `docs/api/`.
+  This bootstraps ignored wrapper launchers in a temporary Gradle project
+  and excludes `:wrapper` during generation so wrapper properties are never rewritten.
+  Do not restore a backup of the properties: that can discard concurrent edits.
+- Run `./gradlew :app:checkApiDocs` for a non-mutating freshness check,
+  `./gradlew :api-docs:test` for generator tests (no SDK required),
+  and `python3 scripts/test-docs-hook.py` for isolated hook tests.
+- `docs/api/` is generated and committed; never hand-edit it.
+  The pre-commit hook generates from staged inputs and updates only the active index,
+  leaving all working-tree files untouched.
+  Refresh working-copy docs explicitly after a commit if needed.
+  Keep LF attributes on hooks, scripts, and generated docs:
+  CRLF breaks executable shebangs and byte-for-byte freshness checks.
+- Public/protected production declarations need nonempty KDoc,
+  including enum entries, constructor properties (`@property`), and constructors (`@constructor`).
+  Inherited KDoc is accepted; private/internal API and synthetic members do not require comments.
+- Dokka CLI and GFM are pinned together in the version catalog.
+  The plugin in `tools/api-docs` covers gaps in Dokka's built-in undocumented checker.
+  Keep the generator tests passing when upgrading its preview/internal APIs.
 
 ## Assets and generated files
 

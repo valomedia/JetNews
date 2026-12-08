@@ -9,7 +9,7 @@ showcase the current UI capabilities of Compose.
 First, install `gradlew` by running:
 
 ```shell
-gradle wrapper
+gradle :wrapper
 ```
 
 With `gradlew` installed, you can build the project by running:
@@ -29,6 +29,55 @@ version during each build, if outdated. However, if the version of gradle used d
 is too old to start the current build (for example because you haven't built the project for a
 while), you might get an error about your gradle version being too old. In this case, just re-run
 the first command to get the correct version.
+
+## API documentation
+
+Browse the generated [Kotlin API reference](docs/api/index.md).
+It uses Dokka's experimental GitHub-flavored Markdown renderer.
+
+Install the commit hook once per repository:
+
+```shell
+./scripts/install-git-hooks
+```
+
+The installer refuses conflicting hook configurations or executable non-sample hooks
+in Git's default hook directory, so other validations are not silently disabled.
+The hook requires Git, a POSIX shell, JDK 17,
+and `ANDROID_HOME` or `ANDROID_SDK_ROOT` pointing to an Android SDK with platform 37.0.
+It uses the pinned Gradle wrapper, bootstrapping launchers in a temporary project
+with installed Gradle if necessary, without rewriting the repository's wrapper properties.
+The first run downloads Gradle and documentation/build dependencies.
+
+Every commit generates docs from an isolated copy of the **staged** sources and configuration,
+and stages only `docs/api/`.
+Missing or empty KDoc blocks the commit without changing the original index.
+Unstaged source changes cannot satisfy the check.
+The hook never overwrites working-tree files, including local edits to generated docs.
+Consequently, newly generated docs may appear as unstaged differences after a commit;
+run the generation command below to refresh the working copy.
+
+```shell
+./scripts/generate-api-docs        # Validate and update docs/api from the working tree
+./gradlew :app:checkApiDocs        # Validate and check freshness without rewriting docs/api
+./gradlew :api-docs:test           # Test KDoc enforcement and Markdown rendering; no SDK required
+python3 scripts/test-docs-hook.py  # Test hook safety with disposable Git repositories
+```
+
+Document public and protected declarations in `app/src/main/java`,
+including Compose previews, constructors, constructor properties, companion objects, and enum entries.
+Use `@constructor` on class KDoc and `@property name` for constructor properties.
+Nonempty inherited KDoc is accepted for overrides.
+Private/internal declarations, tests, generated sources, inherited-only members,
+and compiler-generated data-class methods are outside the required comment coverage.
+The strict plugin validates Dokka's filtered model instead of parsing Kotlin with regular expressions.
+Missing KDoc is always fatal;
+Dokka's dependency-analysis warnings remain visible but do not fail generation.
+No APK build or emulator is required, but Android resource processing supplies the real compile classpath.
+
+Do not edit `docs/api/` by hand.
+CI runs the same validation and compares the complete generated file set,
+so bypassing local hooks cannot silently leave stale documentation.
 
 ## Sample Contents
 

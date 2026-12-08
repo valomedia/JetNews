@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -37,20 +37,30 @@ import kotlinx.coroutines.launch
 /**
  * UI state for the Home route.
  *
- * This is derived from [HomeViewModelState], but split into two possible subclasses to more
- * precisely represent the state available to render the UI.
+ * This is derived from [HomeViewModelState],
+ * but split into two possible subclasses to precisely represent the state available to render the UI.
  */
 sealed interface HomeUiState {
 
+    /** Whether a feed load is in progress, even if previously loaded posts remain visible. */
     val isLoading: Boolean
+
+    /** Errors awaiting display and acknowledgement by the UI. */
     val errorMessages: List<ErrorMessage>
+
+    /** Current search field text; it does not filter the feed. */
     val searchInput: String
 
     /**
      * There are no posts to render.
      *
-     * This could either be because they are still loading or they failed to load, and we are
-     * waiting to reload them.
+     * This could either be because they are still loading or they failed to load,
+     * and we are waiting to reload them.
+     *
+     * @property isLoading Whether a feed load is in progress.
+     * @property errorMessages Errors awaiting display and acknowledgement by the UI.
+     * @property searchInput Current search field text.
+     * @constructor Creates a state with no loaded feed.
      */
     data class NoPosts(
         override val isLoading: Boolean,
@@ -62,6 +72,15 @@ sealed interface HomeUiState {
      * There are posts to render, as contained in [postsFeed].
      *
      * There is guaranteed to be a [selectedPost], which is one of the posts from [postsFeed].
+     *
+     * @property postsFeed Feed containing the articles to display.
+     * @property selectedPost Article selected for the detail pane.
+     * @property isArticleOpen Whether article details should replace the feed on compact screens.
+     * @property favorites IDs of bookmarked posts.
+     * @property isLoading Whether a feed refresh is in progress.
+     * @property errorMessages Errors awaiting display and acknowledgement by the UI.
+     * @property searchInput Current search field text; it does not filter the feed.
+     * @constructor Creates a state with a loaded feed and a selected article.
      */
     data class HasPosts(
         val postsFeed: PostsFeed,
@@ -117,7 +136,13 @@ private data class HomeViewModelState(
 }
 
 /**
- * ViewModel that handles the business logic of the Home screen
+ * ViewModel that handles the business logic of the Home screen.
+ * Loads the feed, observes bookmarks and tracks article selection and search text.
+ *
+ * @param postsRepository Source of the feed and bookmark updates.
+ * @param preSelectedPostId Initial article ID, or `null` to start with the feed.
+ * @constructor Starts loading posts and observing bookmarks.
+ * A non-null [preSelectedPostId] also marks article details as open.
  */
 class HomeViewModel(
     private val postsRepository: PostsRepository,
@@ -132,7 +157,9 @@ class HomeViewModel(
         )
     )
 
-    // UI state exposed to the UI
+    /**
+     * Observable Home screen state, eagerly updated for the lifetime of this ViewModel.
+     */
     val uiState = viewModelState
         .map(HomeViewModelState::toUiState)
         .stateIn(
@@ -153,7 +180,8 @@ class HomeViewModel(
     }
 
     /**
-     * Refresh posts and update the UI state accordingly
+     * Refreshes posts asynchronously and updates [uiState] with the feed or a load error.
+     * Existing posts remain available while loading and if the refresh fails.
      */
     fun refreshPosts() {
         // Ui state is refreshing
@@ -177,7 +205,7 @@ class HomeViewModel(
     }
 
     /**
-     * Toggle favorite of a post
+     * Requests an asynchronous bookmark toggle for the post identified by [postId].
      */
     fun toggleFavourite(postId: String) {
         viewModelScope.launch {
@@ -186,7 +214,7 @@ class HomeViewModel(
     }
 
     /**
-     * Selects the given article to view more information about it.
+     * Selects the article identified by [postId] and marks its details as open.
      */
     fun selectArticle(postId: String) {
         // Treat selecting a detail as simply interacting with it
@@ -194,7 +222,7 @@ class HomeViewModel(
     }
 
     /**
-     * Notify that an error was displayed on the screen
+     * Removes the error identified by [errorId] after the UI has shown it.
      */
     fun errorShown(errorId: Long) {
         viewModelState.update { currentUiState ->
@@ -204,7 +232,7 @@ class HomeViewModel(
     }
 
     /**
-     * Notify that the user interacted with the feed
+     * Marks the feed as active so compact screens stop showing article details.
      */
     fun interactedWithFeed() {
         viewModelState.update {
@@ -213,7 +241,7 @@ class HomeViewModel(
     }
 
     /**
-     * Notify that the user interacted with the article details
+     * Records interaction with the article identified by [postId] and marks its details as open.
      */
     fun interactedWithArticleDetails(postId: String) {
         viewModelState.update {
@@ -225,7 +253,7 @@ class HomeViewModel(
     }
 
     /**
-     * Notify that the user updated the search query
+     * Stores [searchInput] as the current search field text without filtering posts.
      */
     fun onSearchInputChanged(searchInput: String) {
         viewModelState.update {
@@ -234,13 +262,25 @@ class HomeViewModel(
     }
 
     /**
-     * Factory for HomeViewModel that takes PostsRepository as a dependency
+     * Provides factories for [HomeViewModel] with a [PostsRepository] dependency.
      */
     companion object {
+        /**
+         * Returns a factory that creates [HomeViewModel] instances with the supplied dependencies.
+         *
+         * @param postsRepository Repository used to load posts and observe or update bookmarks.
+         * @param preSelectedPostId Initial article ID, or `null` to start with the feed.
+         */
         fun provideFactory(
             postsRepository: PostsRepository,
             preSelectedPostId: String? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            /**
+             * Creates a [HomeViewModel] using the captured repository and initial article ID.
+             *
+             * @param T Expected ViewModel type, which must accept a [HomeViewModel].
+             * @param modelClass Requested type; this factory always creates a [HomeViewModel].
+             */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return HomeViewModel(postsRepository, preSelectedPostId) as T

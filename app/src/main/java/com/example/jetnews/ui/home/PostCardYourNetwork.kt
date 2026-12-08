@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -50,6 +50,14 @@ import com.example.jetnews.model.Post
 import com.example.jetnews.model.PostAuthor
 import com.example.jetnews.ui.theme.JetnewsTheme
 
+/**
+ * Displays a popular post in a fixed-width card with an image, title and reading metadata.
+ * Tapping the card calls [navigateToArticle] with the post ID.
+ *
+ * @param post Article to display.
+ * @param navigateToArticle Requests navigation to the selected article.
+ * @param modifier Modifier applied to the card.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PostCardPopular(
@@ -104,6 +112,9 @@ fun PostCardPopular(
     }
 }
 
+/**
+ * Previews [PostCardPopular] in light and dark themes using the supplied sample [post].
+ */
 @Preview("Regular colors")
 @Preview("Dark colors", uiMode = UI_MODE_NIGHT_YES)
 @Composable
@@ -117,6 +128,10 @@ fun PreviewPostCardPopular(
     }
 }
 
+/**
+ * Previews [PostCardPopular] with long title and author text and a large reading time.
+ * The supplied [post] provides the remaining sample data.
+ */
 @Preview("Regular colors, long text")
 @Composable
 fun PreviewPostCardPopularLongText(
@@ -150,10 +165,10 @@ fun PreviewPostCardPopularLongText(
 /**
  * Provides sample [Post] instances for Composable Previews.
  *
- * When creating a Composable Preview using @Preview, you can pass sample data
- * by annotating a parameter with @PreviewParameter:
+ * When creating a Composable Preview using `@Preview`,
+ * you can pass sample data by annotating a parameter with `@PreviewParameter`:
  *
- * ```
+ * ```kotlin
  * @Preview
  * @Composable
  * fun MyPreview(@PreviewParameter(PostPreviewParameterProvider::class, limit = 2) post: Post) {
@@ -161,11 +176,14 @@ fun PreviewPostCardPopularLongText(
  * }
  * ```
  *
- * In this simple app we just return the hard-coded posts. When the app
- * would be more complex - e.g. retrieving the posts from a server - this would
- * be the right place to instantiate dummy instances.
+ * In this simple app we just return the hard-coded posts.
+ * For a more complex app, such as one retrieving posts from a server,
+ * this would be the right place to instantiate dummy instances.
+ *
+ * @constructor Creates a provider backed by the sample articles.
  */
 class PostPreviewParameterProvider : PreviewParameterProvider<Post> {
+    /** Sample posts supplied to parameterized Compose previews. */
     override val values = sequenceOf(
         post1, post2, post3, post4, post5
     )

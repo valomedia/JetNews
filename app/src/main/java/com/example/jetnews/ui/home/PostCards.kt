@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -54,6 +54,11 @@ import com.example.jetnews.model.Post
 import com.example.jetnews.ui.theme.JetnewsTheme
 import com.example.jetnews.ui.utils.BookmarkButton
 
+/**
+ * Displays the author name and estimated reading time for [post].
+ *
+ * @param modifier Modifier applied to the metadata row.
+ */
 @Composable
 fun AuthorAndReadTime(
     post: Post,
@@ -73,6 +78,12 @@ fun AuthorAndReadTime(
     }
 }
 
+/**
+ * Displays a decorative thumbnail for [post] with rounded corners.
+ * Uses the local thumbnail while loading the remote image or if loading fails.
+ *
+ * @param modifier Modifier applied before the thumbnail's size and clipping modifiers.
+ */
 @Composable
 fun PostImage(post: Post, modifier: Modifier = Modifier) {
     AsyncImage(
@@ -86,6 +97,9 @@ fun PostImage(post: Post, modifier: Modifier = Modifier) {
     )
 }
 
+/**
+ * Displays the title of [post], ellipsized after at most three lines.
+ */
 @Composable
 fun PostTitle(post: Post) {
     Text(
@@ -96,6 +110,14 @@ fun PostTitle(post: Post) {
     )
 }
 
+/**
+ * Displays a compact article row with a bookmark button and an accessibility bookmark action.
+ *
+ * @param post Article whose thumbnail, title and reading metadata are displayed.
+ * @param navigateToArticle Called with the post ID when the row is tapped.
+ * @param isFavorite Whether the article is bookmarked.
+ * @param onToggleFavorite Requests toggling the bookmark from the button or accessibility action.
+ */
 @Composable
 fun PostCardSimple(
     post: Post,
@@ -139,6 +161,12 @@ fun PostCardSimple(
     }
 }
 
+/**
+ * Displays [post] as a history-based recommendation with a dismissible feedback dialog.
+ * The dialog does not change the recommendations.
+ *
+ * @param navigateToArticle Called with the post ID when the row is tapped.
+ */
 @Composable
 fun PostCardHistory(post: Post, navigateToArticle: (String) -> Unit) {
     var openDialog by remember { mutableStateOf(false) }
@@ -203,6 +231,7 @@ fun PostCardHistory(post: Post, navigateToArticle: (String) -> Unit) {
     }
 }
 
+/** Previews a bookmark button for an article that is not bookmarked. */
 @Preview("Bookmark Button")
 @Composable
 fun BookmarkButtonPreview() {
@@ -213,6 +242,7 @@ fun BookmarkButtonPreview() {
     }
 }
 
+/** Previews a bookmark button for a bookmarked article. */
 @Preview("Bookmark Button Bookmarked")
 @Composable
 fun BookmarkButtonBookmarkedPreview() {
@@ -223,6 +253,7 @@ fun BookmarkButtonBookmarkedPreview() {
     }
 }
 
+/** Previews [PostCardSimple] with sample data in light and dark themes. */
 @Preview("Simple post card")
 @Preview("Simple post card (dark)", uiMode = UI_MODE_NIGHT_YES)
 @Composable
@@ -234,6 +265,7 @@ fun SimplePostPreview() {
     }
 }
 
+/** Previews [PostCardHistory] with a sample article. */
 @Preview("Post History card")
 @Composable
 fun HistoryPostPreview() {

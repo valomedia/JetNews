@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -19,4 +19,11 @@ package com.example.jetnews.utils
 
 import androidx.annotation.StringRes
 
+/**
+ * A pending user-facing error identified separately from its localized message resource.
+ *
+ * @constructor Creates an error entry using a caller-supplied identifier and string resource.
+ * @property id Identifier used to track and dismiss this error occurrence.
+ * @property messageId Android string resource to resolve when displaying the error.
+ */
 data class ErrorMessage(val id: Long, @StringRes val messageId: Int)
