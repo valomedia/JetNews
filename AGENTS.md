@@ -102,11 +102,13 @@ Do not add secret values or private keystores to the repository.
   Keep LF attributes on hooks and generated docs:
   CRLF breaks executable shebangs and byte-for-byte freshness checks.
 - Public/protected production declarations need nonempty KDoc,
-  including enum entries, constructor properties (`@property`), and constructors (`@constructor`).
-  Inherited KDoc is accepted; private/internal API and synthetic members do not require comments.
+  including enum classes, constructor properties (`@property`), and constructors (`@constructor`).
+  Inherited KDoc is accepted;
+  enum entries, private/internal API, and synthetic members do not require comments.
 - Dokka CLI and GFM are pinned together in the version catalog.
   The plugin in `tools/api-docs` covers gaps in Dokka's built-in undocumented checker.
-  Verify generation and KDoc enforcement when upgrading its preview/internal APIs.
+  It uses Dokka's public source model rather than internal synthetic-member detection.
+  Verify generation and KDoc enforcement when upgrading its preview plugin API.
 
 ## Assets and generated files
 

@@ -54,11 +54,11 @@ and stages it, including removing obsolete pages.
 ```
 
 Document public and protected declarations in `app/src/main/java`,
-including Compose previews, constructors, constructor properties, companion objects, and enum entries.
+including Compose previews, constructors, constructor properties, companion objects, and enum classes.
 Use `@constructor` on class KDoc and `@property name` for constructor properties.
 Nonempty inherited KDoc is accepted for overrides.
 Private/internal declarations, tests, generated sources, inherited-only members,
-and compiler-generated data-class methods are outside the required comment coverage.
+enum entries, and compiler-generated data-class methods are outside the required comment coverage.
 The strict plugin validates Dokka's filtered model instead of parsing Kotlin with regular expressions.
 Missing KDoc is always fatal;
 Dokka's dependency-analysis warnings remain visible but do not fail generation.
