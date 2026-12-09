@@ -4,154 +4,31 @@
 
 set -eu
 
-# Resolve before changing directories: GIT_INDEX_FILE can be relative.
-# During commit -a, Git may give us index.lock as the active index.
-index=$(git rev-parse --path-format=absolute --git-path index)
-git_dir=$(git rev-parse --absolute-git-dir)
-root=$(git rev-parse --show-toplevel)
-cd "$root"
-lock=$index.lock
-work=$(mktemp -d "${TMPDIR:-/tmp}/jetnews-docs.XXXXXX")
-snapshot=$work/tree
-locked=false
-
-fail() {
-    echo "API docs: $*" >&2
-    exit 1
-}
-
-cleanup() {
-    trap '' HUP INT TERM
-    if [ "$locked" = true ]; then
-        rm -f -- "$lock"
-    fi
-    rm -rf -- "$work"
-}
-trap cleanup 0
+# Keep Git's active index, including commit -a, when changing directories.
+GIT_INDEX_FILE=$(git rev-parse --path-format=absolute --git-path index)
+export GIT_INDEX_FILE
+cd "$(git rev-parse --show-toplevel)"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' 0
 trap 'exit 1' HUP INT TERM
 
-acquire_lock() {
-    # Do not let a signal interrupt the lock-ownership bookkeeping.
-    trap '' HUP INT TERM
-    if (set -C; : > "$lock") 2>/dev/null; then
-        locked=true
-    else
-        fail "cannot acquire $lock; another Git operation may be running."
-    fi
-    trap 'exit 1' HUP INT TERM
-}
-
-release_lock() {
-    trap '' HUP INT TERM
-    rm -f -- "$lock"
-    locked=false
-    trap 'exit 1' HUP INT TERM
-}
-
-private_git() {
-    private_index=$1
-    shift
-    GIT_INDEX_FILE="$private_index" git \
-        -c core.splitIndex=false -c core.sparseCheckout=false -c core.fsmonitor=false \
-        --git-dir="$git_dir" --work-tree="$snapshot" "$@"
-}
-
-# Keep the original bytes for the final compare-and-swap.
-# Even write-tree can update an index's cache, so never run it on this copy
-# or on the caller's active index.
-acquire_lock
-[ ! -L "$index" ] || fail 'symlinked indexes are not supported.'
-original_exists=false
-if [ -e "$index" ]; then
-    cp -p -- "$index" "$work/original"
-    original_exists=true
-fi
-release_lock
-
-mkdir "$snapshot"
-if [ "$original_exists" = true ]; then
-    cp -p -- "$work/original" "$work/export-index"
-else
-    private_git "$work/export-index" read-tree --empty
-fi
-tree=$(private_git "$work/export-index" write-tree)
-private_git "$work/render-index" read-tree "$tree"
-private_git "$work/render-index" checkout-index --all --prefix="$snapshot/"
-
-# These ignored launchers are tools, not build configuration.
-# In particular, never copy working-tree wrapper properties or local.properties.
-for directory in scripts gradle gradle/wrapper docs docs/api; do
-    [ ! -L "$snapshot/$directory" ] || fail "snapshot $directory must not be a symlink."
-done
-for launcher in gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar; do
-    [ ! -L "$snapshot/$launcher" ] || fail "snapshot $launcher must not be a symlink."
-    if [ ! -e "$snapshot/$launcher" ] && [ -f "$root/$launcher" ]; then
-        mkdir -p -- "$(dirname -- "$snapshot/$launcher")"
-        cp -p -- "$root/$launcher" "$snapshot/$launcher"
+# Generate from staged sources and build configuration, not unstaged edits.
+git archive --output="$work/staged.tar" "$(git write-tree)"
+mkdir "$work/tree"
+tar -xf "$work/staged.tar" -C "$work/tree"
+for launcher in gradlew gradle/wrapper/gradle-wrapper.jar; do
+    if [ -f "$launcher" ]; then
+        cp -p "$launcher" "$work/tree/$launcher"
     fi
 done
-[ -x "$snapshot/scripts/generate-api-docs" ] &&
-    [ ! -L "$snapshot/scripts/generate-api-docs" ] ||
-    fail 'stage the executable scripts/generate-api-docs before committing.'
-if [ -z "${ANDROID_HOME:-}" ] && [ -z "${ANDROID_SDK_ROOT:-}" ]; then
-    fail 'set ANDROID_HOME or ANDROID_SDK_ROOT; local.properties is not copied into the staged snapshot.'
-fi
 (
-    # A generator must not accidentally operate on the caller's repository.
     unset $(git rev-parse --local-env-vars)
-    cd "$snapshot"
+    cd "$work/tree"
     ./scripts/generate-api-docs
-) || fail 'generation failed; fix missing documentation in the staged sources and retry.'
+)
 
-for directory in docs docs/api; do
-    [ ! -L "$snapshot/$directory" ] || fail "generated $directory must not be a symlink."
-done
-# A generator may legitimately delete the entire output directory.
-if [ -e "$snapshot/docs/api" ] ||
-    [ -n "$(private_git "$work/render-index" ls-files -- docs/api)" ]; then
-    private_git "$work/render-index" add --all --force -- docs/api
-fi
-generated_tree=$(private_git "$work/render-index" write-tree)
-(
-    # Environment options override --unified, and zero-context patches cannot
-    # be applied safely with Git's normal context checks.
-    unset GIT_DIFF_OPTS
-    private_git "$work/render-index" diff --binary --full-index --no-renames --unified=3 \
-        --no-color --no-ext-diff --no-textconv --src-prefix=a/ --dst-prefix=b/ \
-        "$tree" "$generated_tree" -- docs/api
-) > "$work/docs.patch"
-
-# Patch a copy of the original index, not an index rebuilt from a tree.
-# Unrelated intent-to-add, assume-unchanged and skip-worktree entries survive.
-if [ "$original_exists" = true ]; then
-    cp -p -- "$work/original" "$work/candidate"
-else
-    private_git "$work/candidate" read-tree --empty
-fi
-if [ -s "$work/docs.patch" ]; then
-    private_git "$work/candidate" apply --cached --whitespace=nowarn "$work/docs.patch"
-fi
-
-# Compare ALL index bytes under the actual index lock, including metadata-only
-# changes that write-tree would miss, and hold it through the atomic rename.
-acquire_lock
-[ ! -L "$index" ] || fail 'the index changed during generation; retry the commit.'
-if [ "$original_exists" = true ]; then
-    cmp -s -- "$work/original" "$index" ||
-        fail 'the index changed during generation; retry the commit.'
-else
-    [ ! -e "$index" ] || fail 'the index changed during generation; retry the commit.'
-fi
-if [ -s "$work/docs.patch" ]; then
-    cp -p -- "$work/candidate" "$lock"
-    trap '' HUP INT TERM
-    mv -f -- "$lock" "$index"
-    locked=false
-    trap 'exit 1' HUP INT TERM
-else
-    release_lock
-fi
-
-# Never refresh the real docs worktree: even a clean file can be edited while
-# generation runs, and untracked/ignored files must not be overwritten.
-echo 'API docs: generated from staged files; working tree left unchanged.'
+# Generated documentation is replaced in both the worktree and active index.
+rm -rf docs/api
+mkdir -p docs
+cp -R "$work/tree/docs/api" docs/api
+git add --all -- docs/api

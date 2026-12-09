@@ -44,11 +44,10 @@ The first run downloads Gradle and documentation/build dependencies.
 
 Every commit generates docs from an isolated copy of the **staged** sources and configuration,
 and stages only `docs/api/`.
-Missing or empty KDoc blocks the commit without changing the original index.
+Missing or empty KDoc blocks the commit before updating generated docs.
 Unstaged source changes cannot satisfy the check.
-The hook never overwrites working-tree files, including local edits to generated docs.
-Consequently, newly generated docs may appear as unstaged differences after a commit;
-run the generation command below to refresh the working copy.
+After successful generation, the hook replaces `docs/api/` in the working tree
+and stages it, including removing obsolete pages.
 
 ```shell
 ./scripts/generate-api-docs        # Validate and update docs/api from the working tree

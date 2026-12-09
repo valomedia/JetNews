@@ -97,9 +97,9 @@ Do not add secret values or private keystores to the repository.
 - Run `./gradlew :app:checkApiDocs` for a non-mutating freshness check
   and `./gradlew :api-docs:jar` to compile the plugin (no SDK required).
 - `docs/api/` is generated and committed; never hand-edit it.
-  The pre-commit hook generates from staged inputs and updates only the active index,
-  leaving all working-tree files untouched.
-  Refresh working-copy docs explicitly after a commit if needed.
+  The pre-commit hook generates from staged inputs,
+  replaces `docs/api/` in the working tree, and stages the result.
+  Local edits to generated docs are overwritten on successful generation.
   Keep LF attributes on hooks, scripts, and generated docs:
   CRLF breaks executable shebangs and byte-for-byte freshness checks.
 - Public/protected production declarations need nonempty KDoc,
