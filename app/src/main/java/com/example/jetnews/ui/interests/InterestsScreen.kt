@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -81,30 +81,38 @@ import com.example.jetnews.ui.theme.JetnewsTheme
 import kotlin.math.max
 import kotlinx.coroutines.runBlocking
 
+/**
+ * Tabs available on the Interests screen.
+ *
+ * @property titleResId String resource used as the tab's title.
+ */
 enum class Sections(@StringRes val titleResId: Int) {
+    /** Topics grouped by interest section. */
     Topics(R.string.interests_section_topics),
+    /** People available to follow. */
     People(R.string.interests_section_people),
+    /** Publications available to follow. */
     Publications(R.string.interests_section_publications)
 }
 
 /**
- * TabContent for a single tab of the screen.
+ * Encapsulates a tab and its content as a single object.
  *
- * This is intended to encapsulate a tab & it's content as a single object. It was added to avoid
- * passing several parameters per-tab from the stateful composable to the composable that displays
- * the current tab.
+ * This avoids passing several parameters per tab from the stateful composable
+ * to the composable that displays the current tab.
  *
- * @param section the tab that this content is for
- * @param section content of the tab, a composable that describes the content
+ * @constructor Associates a section with the composable that renders its content.
+ * @property section The tab that this content is for.
+ * @property content Composable that renders the tab's content.
  */
 class TabContent(val section: Sections, val content: @Composable () -> Unit)
 
 /**
- * Stateless interest screen displays the tabs specified in [tabContent] adapting the UI to
- * different screen sizes.
+ * Stateless interest screen displays the tabs specified in [tabContent],
+ * adapting the UI to different screen sizes.
  *
- * @param tabContent (slot) the tabs and their content to display on this screen, must be a
- * non-empty list, tabs are displayed in the order specified by this list
+ * @param tabContent (slot) the tabs and their content to display on this screen.
+ * Must be a non-empty list; tabs are displayed in the order specified by this list.
  * @param currentSection (state) the current tab to display, must be in [tabContent]
  * @param isExpandedScreen (state) true if the screen is expanded
  * @param onTabChange (event) request a change in [currentSection] to another tab from [tabContent]
@@ -173,8 +181,12 @@ fun InterestsScreen(
 }
 
 /**
- * Remembers the content for each tab on the Interests screen
- * gathering application data from [InterestsViewModel]
+ * Builds content for each tab on the Interests screen
+ * using lifecycle-aware state from [InterestsViewModel].
+ * Each tab forwards selection changes to the view model.
+ *
+ * @param interestsViewModel Source of available interests and current selections.
+ * @return Tab content ordered as topics, people, and publications.
  */
 @Composable
 fun rememberTabContent(interestsViewModel: InterestsViewModel): List<TabContent> {
@@ -498,6 +510,9 @@ private fun InterestsAdaptiveContentLayout(
     }
 }
 
+/**
+ * Previews the compact Interests screen with a drawer button in light, dark, and large-font variants.
+ */
 @Preview("Interests screen", "Interests")
 @Preview("Interests screen (dark)", "Interests", uiMode = UI_MODE_NIGHT_YES)
 @Preview("Interests screen (big font)", "Interests", fontScale = 1.5f)
@@ -520,6 +535,9 @@ fun PreviewInterestsScreenDrawer() {
     }
 }
 
+/**
+ * Previews the expanded Interests screen in light, dark, and large-font tablet variants.
+ */
 @Preview("Interests screen navrail", "Interests", device = Devices.PIXEL_C)
 @Preview(
     "Interests screen navrail (dark)", "Interests",
@@ -548,6 +566,9 @@ fun PreviewInterestsScreenNavRail() {
     }
 }
 
+/**
+ * Previews grouped sample topics with no selections in light and dark themes.
+ */
 @Preview("Interests screen topics tab", "Topics")
 @Preview("Interests screen topics tab (dark)", "Topics", uiMode = UI_MODE_NIGHT_YES)
 @Composable
@@ -562,6 +583,9 @@ fun PreviewTopicsTab() {
     }
 }
 
+/**
+ * Previews sample people with no selections in light and dark themes.
+ */
 @Preview("Interests screen people tab", "People")
 @Preview("Interests screen people tab (dark)", "People", uiMode = UI_MODE_NIGHT_YES)
 @Composable
@@ -576,6 +600,9 @@ fun PreviewPeopleTab() {
     }
 }
 
+/**
+ * Previews sample publications with no selections in light and dark themes.
+ */
 @Preview("Interests screen publications tab", "Publications")
 @Preview("Interests screen publications tab (dark)", "Publications", uiMode = UI_MODE_NIGHT_YES)
 @Composable

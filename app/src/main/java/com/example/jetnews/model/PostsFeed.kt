@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -21,6 +21,13 @@ import kotlinx.serialization.Serializable
 
 /**
  * A container of [Post]s, partitioned into different categories.
+ * A post may appear in more than one category.
+ *
+ * @constructor Creates a categorized feed and its flattened [allPosts] list.
+ * @property highlightedPost Featured article displayed prominently at the top of the feed.
+ * @property recommendedPosts Ordered articles recommended to the reader.
+ * @property popularPosts Ordered articles in the popular section.
+ * @property recentPosts Ordered articles in the recent section.
  */
 @Serializable
 data class PostsFeed(
@@ -31,6 +38,8 @@ data class PostsFeed(
 ) {
     /**
      * Returns a flattened list of all posts contained in the feed.
+     * Built at construction in highlighted, recommended, popular, then recent order,
+     * retaining any duplicates across categories.
      */
     val allPosts: List<Post> =
         listOf(highlightedPost) + recommendedPosts + popularPosts + recentPosts

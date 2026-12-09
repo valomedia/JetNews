@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -27,21 +27,30 @@ import com.example.jetnews.data.posts.impl.HttpPostsRepository
  * Dependency Injection container at the application level.
  */
 interface AppContainer {
+    /** Repository for article content, feed updates, and favorite selections. */
     val postsRepository: PostsRepository
+
+    /** Repository for available interests and the reader's interest selections. */
     val interestsRepository: InterestsRepository
 }
 
 /**
  * Implementation for the Dependency Injection container at the application level.
  *
- * Variables are initialized lazily and the same instance is shared across the whole app.
+ * Repositories are initialized lazily and shared by callers of this container instance.
+ *
+ * @constructor Creates a container without initializing its repositories yet.
+ * @param applicationContext Application context retained by the container;
+ * currently unused when creating repositories.
  */
 class AppContainerImpl(private val applicationContext: Context) : AppContainer {
 
+    /** Lazily created HTTP-backed repository, reused for this container's lifetime. */
     override val postsRepository: PostsRepository by lazy {
         HttpPostsRepository()
     }
 
+    /** Lazily created sample interests repository with selections held in memory. */
     override val interestsRepository: InterestsRepository by lazy {
         FakeInterestsRepository()
     }

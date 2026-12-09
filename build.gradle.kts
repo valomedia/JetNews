@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -21,8 +21,16 @@ plugins {
     alias(libs.plugins.gradle.versions)
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.parcelize) apply false
     alias(libs.plugins.compose) apply false
+}
+
+if (file(".git").exists()) {
+    providers.exec {
+        workingDir(rootDir)
+        commandLine("git", "config", "core.hooksPath", ".githooks")
+    }.result.get().assertNormalExitValue()
 }
 
 tasks.wrapper {

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -24,6 +24,8 @@ import androidx.compose.ui.tooling.preview.Preview
  * Add this multipreview annotation to a composable to render the composable in extra small and
  * extra large font size.
  *
+ * @constructor Creates the font-scale multipreview annotation.
+ *
  * Read more in the [documentation](https://d.android.com/jetpack/compose/tooling#preview-multipreview)
  */
 @Preview(
@@ -41,6 +43,8 @@ annotation class FontScalePreviews
 /**
  * Add this multipreview annotation to a composable to render the composable on various device
  * sizes: phone, foldable, and tablet.
+ *
+ * @constructor Creates the device-size multipreview annotation.
  *
  * Read more in the [documentation](https://d.android.com/jetpack/compose/tooling#preview-multipreview)
  */
@@ -72,6 +76,8 @@ annotation class DevicePreviews
  *
  * _Note: Combining multipreview annotations doesn't mean all the different combinations are shown.
  * Instead, each multipreview annotation acts by its own and renders only its own variants._
+ *
+ * @constructor Creates the combined theme, font-scale, and device multipreview annotation.
  */
 @Preview(
     name = "dark theme",

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -82,6 +82,14 @@ import com.example.jetnews.ui.theme.JetnewsTheme
 
 private val defaultSpacerSize = 16.dp
 
+/**
+ * Displays a post's header, metadata, and styled paragraphs in a scrollable column.
+ *
+ * @param post The post to display.
+ * @param modifier Modifier applied to the column before its horizontal article padding.
+ * @param contentPadding Padding around the list's content.
+ * @param state Scroll state for the article content.
+ */
 @Composable
 fun PostContent(
     post: Post,
@@ -98,6 +106,12 @@ fun PostContent(
     }
 }
 
+/**
+ * Adds a post's image, title, optional subtitle, metadata, and paragraphs as lazy list items.
+ *
+ * @receiver The lazy list scope that receives the article items.
+ * @param post The post whose content is added.
+ */
 fun LazyListScope.postContentItems(post: Post) {
     item {
         PostHeaderImage(post)
@@ -304,6 +318,15 @@ private fun paragraphToAnnotatedString(
     return AnnotatedString(text = paragraph.text, spanStyles = styles)
 }
 
+/**
+ * Converts markup into a styled text range using its start and end offsets.
+ * Link markup is underlined without adding a clickable link annotation.
+ *
+ * @receiver The markup defining the style and text range.
+ * @param typography Typography whose body-large style supplies the base span style.
+ * @param codeBlockBackground Background color applied to inline code markup.
+ * @return The span style over the markup's start-inclusive, end-exclusive range.
+ */
 fun Markup.toAnnotatedStringItem(
     typography: Typography,
     codeBlockBackground: Color
@@ -347,6 +370,9 @@ fun Markup.toAnnotatedStringItem(
 private val ColorScheme.codeBlockBackground: Color
     get() = onSurface.copy(alpha = .15f)
 
+/**
+ * Previews sample post content in light and dark themes.
+ */
 @Preview("Post content")
 @Preview("Post content (dark)", uiMode = UI_MODE_NIGHT_YES)
 @Composable
