@@ -53,7 +53,10 @@ Do not commit the wrapper jar or the `gradlew` scripts; `.gitignore` excludes th
 
 ## Android and Kotlin conventions
 
-The project uses Android Gradle Plugin `8.13.1`, Kotlin `2.2.21`, Java toolchain `17`, and Compose.
+The project uses Android Gradle Plugin `9.5.3`, Kotlin `2.2.21`, Java toolchain `17`, and Compose.
+AGP 9.5 requires Gradle 9.6.0 or newer and uses built-in Kotlin.
+Do not apply `org.jetbrains.kotlin.android` alongside it.
+Keep the Compose and serialization compiler plugins aligned through the catalog's `kotlin` version.
 `gradle.properties` sets `kotlin.code.style=official`.
 Follow the existing Kotlin formatting and Compose patterns in nearby files.
 
@@ -71,7 +74,8 @@ Preserve headers when editing existing files and match the surrounding style for
 ## Tests
 
 Shared UI tests live in `app/src/sharedTest/java`.
-The Gradle config attaches that directory to both `test` and `androidTest` source sets.
+The Gradle config attaches that directory to both `test` and `androidTest` Kotlin source sets.
+Use `kotlin.directories`, not `java.srcDir`, for these Kotlin tests with AGP's built-in Kotlin.
 When changing UI behavior, prefer adding or updating shared tests when the behavior can run in both Robolectric and instrumented modes.
 
 Robolectric configuration lives in `app/src/test/resources/robolectric.properties`.
