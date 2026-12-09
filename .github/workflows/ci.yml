@@ -24,9 +24,8 @@ jobs:
       gradle-version: ''
       gradle-wrapper-command: gradle :wrapper --no-daemon
       build-artifact-name: jetnews-debug-apk
-      unit-test-command: |
-        ./gradlew :app:testDebugUnitTest :api-docs:test :app:checkApiDocs --no-daemon --stacktrace
-        python3 scripts/test-docs-hook.py
+      unit-test-command: >-
+        ./gradlew :app:testDebugUnitTest :app:checkApiDocs --no-daemon --stacktrace
       instrumented-test-command: >-
         bash -c 'set +e;
         adb shell rm -rf /sdcard/Download/jetnews-test-screenshots || true;

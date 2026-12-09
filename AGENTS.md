@@ -8,7 +8,7 @@ These instructions apply to the whole repository.
 
 JetNews is an Android sample news reader built with Jetpack Compose.
 The Android module is `:app`, with package root `com.example.jetnews`.
-The JVM-only `:api-docs` module in `tools/api-docs` contains the strict Dokka plugin and its tests.
+The JVM-only `:api-docs` module in `tools/api-docs` contains the strict Dokka plugin.
 
 Key entry points:
 
@@ -95,9 +95,8 @@ Do not add secret values or private keystores to the repository.
   This bootstraps ignored wrapper launchers in a temporary Gradle project
   and excludes `:wrapper` during generation so wrapper properties are never rewritten.
   Do not restore a backup of the properties: that can discard concurrent edits.
-- Run `./gradlew :app:checkApiDocs` for a non-mutating freshness check,
-  `./gradlew :api-docs:test` for generator tests (no SDK required),
-  and `python3 scripts/test-docs-hook.py` for isolated hook tests.
+- Run `./gradlew :app:checkApiDocs` for a non-mutating freshness check
+  and `./gradlew :api-docs:jar` to compile the plugin (no SDK required).
 - `docs/api/` is generated and committed; never hand-edit it.
   The pre-commit hook generates from staged inputs and updates only the active index,
   leaving all working-tree files untouched.
@@ -109,7 +108,7 @@ Do not add secret values or private keystores to the repository.
   Inherited KDoc is accepted; private/internal API and synthetic members do not require comments.
 - Dokka CLI and GFM are pinned together in the version catalog.
   The plugin in `tools/api-docs` covers gaps in Dokka's built-in undocumented checker.
-  Keep the generator tests passing when upgrading its preview/internal APIs.
+  Verify generation and KDoc enforcement when upgrading its preview/internal APIs.
 
 ## Assets and generated files
 

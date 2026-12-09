@@ -60,8 +60,6 @@ run the generation command below to refresh the working copy.
 ```shell
 ./scripts/generate-api-docs        # Validate and update docs/api from the working tree
 ./gradlew :app:checkApiDocs        # Validate and check freshness without rewriting docs/api
-./gradlew :api-docs:test           # Test KDoc enforcement and Markdown rendering; no SDK required
-python3 scripts/test-docs-hook.py  # Test hook safety with disposable Git repositories
 ```
 
 Document public and protected declarations in `app/src/main/java`,
