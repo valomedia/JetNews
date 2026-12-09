@@ -51,6 +51,13 @@ Renovate keeps the file current through its `gradle-wrapper` manager, so change 
 Regenerating with a Gradle newer than the pin can add default keys such as `retries` to the properties file; that is harmless, and the pinned `distributionUrl` is left alone.
 Do not commit the wrapper jar or the `gradlew` scripts; `.gitignore` excludes them deliberately.
 
+## Dependency updates
+
+`renovate.json` overrides the shared preset's five-open-PR limit with `prConcurrentLimit: 0`.
+The shared two-PRs-per-hour limit still paces creation.
+The concurrency cap previously held the detected AGP major update in Dependency Dashboard #32's Rate-Limited queue.
+If an update is missing, check that queue before adding extraction rules or changing version constraints.
+
 ## Android and Kotlin conventions
 
 The project uses Android Gradle Plugin `9.5.3`, Kotlin `2.2.21`, Java toolchain `17`, and Compose.
