@@ -35,14 +35,7 @@ the first command to get the correct version.
 Browse the generated [Kotlin API reference](docs/api/index.md).
 It uses Dokka's experimental GitHub-flavored Markdown renderer.
 
-Install the commit hook once per repository:
-
-```shell
-./scripts/install-git-hooks
-```
-
-The installer refuses conflicting hook configurations or executable non-sample hooks
-in Git's default hook directory, so other validations are not silently disabled.
+Gradle automatically sets `core.hooksPath` to `.githooks` for this repository.
 The hook requires Git, a POSIX shell, JDK 17,
 and `ANDROID_HOME` or `ANDROID_SDK_ROOT` pointing to an Android SDK with platform 37.0.
 It uses the pinned Gradle wrapper, bootstrapping launchers in a temporary project

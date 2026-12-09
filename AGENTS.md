@@ -86,9 +86,8 @@ Do not add secret values or private keystores to the repository.
 
 ## API documentation
 
-- Install the tracked hook with `./scripts/install-git-hooks`.
-  It refuses conflicting hook configurations and executable non-sample hooks
-  in the default hook directory, since `core.hooksPath` redirects every hook.
+- Gradle automatically sets `core.hooksPath` to `.githooks` in Git checkouts.
+  This replaces any previous repository hook-path configuration.
 - Export `ANDROID_HOME` or `ANDROID_SDK_ROOT` for commits.
   The hook does not copy untracked `local.properties` into its staged snapshot.
 - Run `./scripts/generate-api-docs` to validate KDoc and regenerate `docs/api/`.

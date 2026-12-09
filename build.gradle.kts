@@ -26,6 +26,13 @@ plugins {
     alias(libs.plugins.compose) apply false
 }
 
+if (file(".git").exists()) {
+    providers.exec {
+        workingDir(rootDir)
+        commandLine("git", "config", "core.hooksPath", ".githooks")
+    }.result.get().assertNormalExitValue()
+}
+
 tasks.wrapper {
     // Use the gradle version pinned in gradle/wrapper/gradle-wrapper.properties.
     //
