@@ -1,5 +1,4 @@
 # Executable shebangs and byte-for-byte docs checks require LF on every checkout.
 .githooks/** text eol=lf
-scripts/** text eol=lf
 # Preserve Dokka's Markdown formatting and collapse generated files in code review.
 docs/api/** text eol=lf linguist-generated=true whitespace=-blank-at-eol

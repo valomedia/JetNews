@@ -17,14 +17,12 @@ git archive --output="$work/staged.tar" "$(git write-tree)"
 mkdir "$work/tree"
 tar -xf "$work/staged.tar" -C "$work/tree"
 for launcher in gradlew gradle/wrapper/gradle-wrapper.jar; do
-    if [ -f "$launcher" ]; then
-        cp -p "$launcher" "$work/tree/$launcher"
-    fi
+    cp -p "$launcher" "$work/tree/$launcher"
 done
 (
     unset $(git rev-parse --local-env-vars)
     cd "$work/tree"
-    ./scripts/generate-api-docs
+    ./gradlew :app:apiDocs -x :wrapper
 )
 
 # Generated documentation is replaced in both the worktree and active index.

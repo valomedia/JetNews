@@ -38,9 +38,8 @@ It uses Dokka's experimental GitHub-flavored Markdown renderer.
 Gradle automatically sets `core.hooksPath` to `.githooks` for this repository.
 The hook requires Git, a POSIX shell, JDK 17,
 and `ANDROID_HOME` or `ANDROID_SDK_ROOT` pointing to an Android SDK with platform 37.0.
-It uses the pinned Gradle wrapper, bootstrapping launchers in a temporary project
-with installed Gradle if necessary, without rewriting the repository's wrapper properties.
-The first run downloads Gradle and documentation/build dependencies.
+It uses the pinned Gradle wrapper created by the build instructions above.
+The first run downloads documentation/build dependencies.
 
 Every commit generates docs from an isolated copy of the **staged** sources and configuration,
 and stages only `docs/api/`.
@@ -50,8 +49,8 @@ After successful generation, the hook replaces `docs/api/` in the working tree
 and stages it, including removing obsolete pages.
 
 ```shell
-./scripts/generate-api-docs        # Validate and update docs/api from the working tree
-./gradlew :app:checkApiDocs        # Validate and check freshness without rewriting docs/api
+./gradlew :app:apiDocs -x :wrapper       # Validate and update docs/api from the working tree
+./gradlew :app:checkApiDocs -x :wrapper  # Validate and check freshness without rewriting docs/api
 ```
 
 Document public and protected declarations in `app/src/main/java`,

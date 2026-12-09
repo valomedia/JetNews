@@ -90,17 +90,16 @@ Do not add secret values or private keystores to the repository.
   This replaces any previous repository hook-path configuration.
 - Export `ANDROID_HOME` or `ANDROID_SDK_ROOT` for commits.
   The hook does not copy untracked `local.properties` into its staged snapshot.
-- Run `./scripts/generate-api-docs` to validate KDoc and regenerate `docs/api/`.
-  This bootstraps ignored wrapper launchers in a temporary Gradle project
-  and excludes `:wrapper` during generation so wrapper properties are never rewritten.
-  Do not restore a backup of the properties: that can discard concurrent edits.
-- Run `./gradlew :app:checkApiDocs` for a non-mutating freshness check
+- Run `./gradlew :app:apiDocs -x :wrapper` to validate KDoc and regenerate `docs/api/`.
+  The hook uses this task directly and requires the wrapper launchers from `gradle :wrapper`.
+  Excluding `:wrapper` avoids rewriting wrapper properties during generation.
+- Run `./gradlew :app:checkApiDocs -x :wrapper` for a non-mutating freshness check
   and `./gradlew :api-docs:jar` to compile the plugin (no SDK required).
 - `docs/api/` is generated and committed; never hand-edit it.
   The pre-commit hook generates from staged inputs,
   replaces `docs/api/` in the working tree, and stages the result.
   Local edits to generated docs are overwritten on successful generation.
-  Keep LF attributes on hooks, scripts, and generated docs:
+  Keep LF attributes on hooks and generated docs:
   CRLF breaks executable shebangs and byte-for-byte freshness checks.
 - Public/protected production declarations need nonempty KDoc,
   including enum entries, constructor properties (`@property`), and constructors (`@constructor`).
