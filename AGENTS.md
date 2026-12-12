@@ -7,7 +7,8 @@ These instructions apply to the whole repository.
 ## Project overview
 
 JetNews is an Android sample news reader built with Jetpack Compose.
-The single Gradle module is `:app`, with package root `com.example.jetnews`.
+The Android module is `:app`, with package root `com.example.jetnews`.
+The JVM-only `:api-docs` module in `tools/api-docs` contains the strict Dokka plugin.
 
 Key entry points:
 
@@ -53,7 +54,8 @@ Do not commit the wrapper jar or the `gradlew` scripts; `.gitignore` excludes th
 
 ## Android and Kotlin conventions
 
-The project uses Android Gradle Plugin `8.13.1`, Kotlin `2.2.21`, Java toolchain `17`, and Compose.
+The project uses Android Gradle Plugin `8.13.2`, Kotlin `2.2.21`, Java toolchain `17`, and Compose.
+SDK 37 is explicitly selected with `compileSdkMinor = 0` because it is published as `android-37.0`.
 `gradle.properties` sets `kotlin.code.style=official`.
 Follow the existing Kotlin formatting and Compose patterns in nearby files.
 
@@ -81,6 +83,32 @@ Robolectric configuration lives in `app/src/test/resources/robolectric.propertie
 `settings.gradle.kts` can use `COMPOSE_SNAPSHOT_ID` to add an AndroidX snapshot repository.
 Release signing in `app/build.gradle.kts` reads local debug keystore defaults or environment variables.
 Do not add secret values or private keystores to the repository.
+
+## API documentation
+
+- Gradle automatically sets `core.hooksPath` to `.githooks` in Git checkouts.
+  This replaces any previous repository hook-path configuration.
+- Export `ANDROID_HOME` or `ANDROID_SDK_ROOT` for commits.
+  The hook does not copy untracked `local.properties` into its staged snapshot.
+- Run `./gradlew :app:apiDocs -x :wrapper` to validate KDoc and regenerate `docs/api/`.
+  The hook uses this task directly and requires the wrapper launchers from `gradle :wrapper`.
+  Excluding `:wrapper` avoids rewriting wrapper properties during generation.
+- Run `./gradlew :app:checkApiDocs -x :wrapper` for a non-mutating freshness check
+  and `./gradlew :api-docs:jar` to compile the plugin (no SDK required).
+- `docs/api/` is generated and committed; never hand-edit it.
+  The pre-commit hook generates from staged inputs,
+  replaces `docs/api/` in the working tree, and stages the result.
+  Local edits to generated docs are overwritten on successful generation.
+  Keep LF attributes on hooks and generated docs:
+  CRLF breaks executable shebangs and byte-for-byte freshness checks.
+- Public/protected production declarations need nonempty KDoc,
+  including enum classes, constructor properties (`@property`), and constructors (`@constructor`).
+  Inherited KDoc is accepted;
+  enum entries, private/internal API, and synthetic members do not require comments.
+- Dokka CLI and GFM are pinned together in the version catalog.
+  The plugin in `tools/api-docs` covers gaps in Dokka's built-in undocumented checker.
+  It uses Dokka's public source model rather than internal synthetic-member detection.
+  Verify generation and KDoc enforcement when upgrading its preview plugin API.
 
 ## Assets and generated files
 

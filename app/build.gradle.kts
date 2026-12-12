@@ -16,6 +16,8 @@
  */
 
 import com.android.build.gradle.internal.tasks.factory.dependsOn
+import groovy.json.JsonOutput
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 /*
  * Copyright 2020 The Android Open Source Project
@@ -42,6 +44,8 @@ plugins {
 
 android {
     compileSdk = 37
+    // SDK 37 is published as android-37.0 rather than android-37.
+    compileSdkMinor = 0
     namespace = "com.example.jetnews"
 
     defaultConfig {
@@ -223,4 +227,82 @@ dependencies {
 
 tasks.withType<Test>().configureEach {
     systemProperties["robolectric.logging"] = "stdout"
-} 
+}
+
+val dokkaCli by configurations.creating
+val dokkaPlugins by configurations.creating
+
+dependencies {
+    dokkaCli("org.jetbrains.dokka:dokka-cli:${libs.versions.dokka.get()}") { isTransitive = false }
+    dokkaPlugins("org.jetbrains.dokka:dokka-base:${libs.versions.dokka.get()}")
+    dokkaPlugins("org.jetbrains.dokka:analysis-kotlin-symbols:${libs.versions.dokka.get()}")
+    dokkaPlugins("org.jetbrains.dokka:gfm-plugin:${libs.versions.dokka.get()}")
+    dokkaPlugins(project(":api-docs"))
+}
+
+val generatedDocs = layout.buildDirectory.dir("api-docs/generated")
+val docsConfigFile = layout.buildDirectory.file("api-docs/dokka.json")
+
+val generateApiDocs by tasks.registering(JavaExec::class) {
+    group = "documentation"
+    description = "Generate strict Markdown API docs from production Kotlin sources."
+    classpath = dokkaCli
+    mainClass.set("org.jetbrains.dokka.MainKt")
+    maxHeapSize = "768m"
+    // Resolve the real Android compile classpath without compiling or packaging the app.
+    dependsOn(dokkaPlugins, "processDebugResources")
+    doFirst {
+        val compile = tasks.named<KotlinCompile>("compileDebugKotlin").get()
+        val configuration = mapOf(
+            "moduleName" to "JetNews",
+            "outputDir" to generatedDocs.get().asFile.absolutePath,
+            "offlineMode" to true,
+            // The strict plugin fails on missing KDoc independently of dependency-analysis warnings.
+            "failOnWarning" to false,
+            "suppressObviousFunctions" to true,
+            "suppressInheritedMembers" to true,
+            "pluginsClasspath" to dokkaPlugins.files.map { it.absolutePath }.sorted(),
+            "sourceSets" to listOf(mapOf(
+                "sourceSetID" to mapOf("scopeId" to "JetNews", "sourceSetName" to "main"),
+                "displayName" to "Android",
+                "sourceRoots" to listOf(file("src/main/java").absolutePath),
+                "classpath" to (compile.libraries.files + android.bootClasspath)
+                    .map { it.absolutePath }.sorted(),
+                "documentedVisibilities" to listOf("PUBLIC", "PROTECTED"),
+                "reportUndocumented" to true,
+                "skipDeprecated" to false,
+                "jdkVersion" to 17,
+                "noStdlibLink" to true,
+                "noJdkLink" to true,
+                "analysisPlatform" to "jvm"
+            ))
+        )
+        delete(generatedDocs)
+        docsConfigFile.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText(JsonOutput.prettyPrint(JsonOutput.toJson(configuration)) + "\n")
+        }
+        args(docsConfigFile.get().asFile.absolutePath)
+    }
+}
+
+tasks.register<Sync>("apiDocs") {
+    group = "documentation"
+    description = "Validate KDoc and replace docs/api with generated Markdown."
+    dependsOn(generateApiDocs)
+    from(generatedDocs)
+    into(rootProject.layout.projectDirectory.dir("docs/api"))
+}
+
+tasks.register("checkApiDocs") {
+    group = "verification"
+    description = "Fail if committed Markdown differs from generated API docs."
+    dependsOn(generateApiDocs)
+    doLast {
+        fun filesUnder(root: File) = root.walkTopDown().filter { it.isFile }
+            .associate { it.relativeTo(root).invariantSeparatorsPath to it.readBytes().toList() }
+        check(filesUnder(generatedDocs.get().asFile) == filesUnder(rootProject.file("docs/api"))) {
+            "API docs are stale. Run ./gradlew :app:apiDocs and stage docs/api."
+        }
+    }
+}

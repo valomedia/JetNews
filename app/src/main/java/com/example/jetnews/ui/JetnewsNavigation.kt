@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -24,14 +24,22 @@ import androidx.navigation.NavHostController
  * Destinations used in the [JetnewsApp].
  */
 object JetnewsDestinations {
+    /** Route for the news feed and article reader. */
     const val HOME_ROUTE = "home"
+
+    /** Route for selecting topics, people, and publications to follow. */
     const val INTERESTS_ROUTE = "interests"
 }
 
 /**
  * Models the navigation actions in the app.
+ * Destination changes save and restore back-stack state without duplicating the top destination.
+ *
+ * @constructor Creates destination callbacks for [navController].
+ * @param navController Controller whose back stack is updated by the callbacks.
  */
 class JetnewsNavigationActions(navController: NavHostController) {
+    /** Opens home, restoring its saved state and avoiding duplicate top entries. */
     val navigateToHome: () -> Unit = {
         navController.navigate(JetnewsDestinations.HOME_ROUTE) {
             // Pop up to the start destination of the graph to
@@ -47,6 +55,7 @@ class JetnewsNavigationActions(navController: NavHostController) {
             restoreState = true
         }
     }
+    /** Opens interests, restoring its saved state and avoiding duplicate top entries. */
     val navigateToInterests: () -> Unit = {
         navController.navigate(JetnewsDestinations.INTERESTS_ROUTE) {
             popUpTo(navController.graph.findStartDestination().id) {

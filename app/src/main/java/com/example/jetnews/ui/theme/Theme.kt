@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -27,6 +27,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
+/** Static light color scheme used when platform dynamic colors are unavailable. */
 val LightColors = lightColorScheme(
     primary = md_theme_light_primary,
     onPrimary = md_theme_light_onPrimary,
@@ -57,6 +58,7 @@ val LightColors = lightColorScheme(
     surfaceTint = md_theme_light_surfaceTint,
 )
 
+/** Static dark color scheme used when platform dynamic colors are unavailable. */
 val DarkColors = darkColorScheme(
     primary = md_theme_dark_primary,
     onPrimary = md_theme_dark_onPrimary,
@@ -87,6 +89,13 @@ val DarkColors = darkColorScheme(
     surfaceTint = md_theme_dark_surfaceTint,
 )
 
+/**
+ * Applies JetNews typography and shapes with dynamic colors on Android 12 and newer.
+ * Older versions use the static [LightColors] or [DarkColors] palette.
+ *
+ * @param darkTheme Whether to use dark colors; defaults to the system setting.
+ * @param content UI that receives the Material theme.
+ */
 @Composable
 fun JetnewsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

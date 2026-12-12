@@ -16,6 +16,7 @@ coilCompose = "2.7.0"
 ktor = "3.3.2"
 coroutines = "1.11.0"
 gradle-versions = "0.53.0"
+dokka = "2.3.0"
 junit = "4.13.2"
 kotlin = "2.2.21"
 kotlin-stdlib = "2.2.0"
@@ -74,5 +75,6 @@ android-application = { id = "com.android.application", version.ref = "androidGr
 compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 gradle-versions = { id = "com.github.ben-manes.versions", version.ref = "gradle-versions" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

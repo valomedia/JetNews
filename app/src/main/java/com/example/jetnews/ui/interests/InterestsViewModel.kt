@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -34,7 +34,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * UI state for the Interests screen
+ * Available interests and loading state for the Interests screen.
+ *
+ * @constructor Creates a snapshot of the available interests and loading status.
+ * @property topics Available topics grouped by interest section.
+ * @property people People available to follow.
+ * @property publications Publications available to follow.
+ * @property loading Whether the available interests are being fetched.
  */
 data class InterestsUiState(
     val topics: List<InterestSection> = emptyList(),
@@ -43,14 +49,22 @@ data class InterestsUiState(
     val loading: Boolean = false,
 )
 
+/**
+ * Loads available interests and exposes selection state for the Interests screen.
+ *
+ * @constructor Creates the view model and starts loading topics, people, and publications.
+ * @param interestsRepository Repository used to load interests and observe or update selections.
+ */
 class InterestsViewModel(
     private val interestsRepository: InterestsRepository
 ) : ViewModel() {
 
     // UI state exposed to the UI
     private val _uiState = MutableStateFlow(InterestsUiState(loading = true))
+    /** Available interests and the current loading status as read-only state. */
     val uiState: StateFlow<InterestsUiState> = _uiState.asStateFlow()
 
+    /** Selected topics, shared while subscribed and initially empty. */
     val selectedTopics =
         interestsRepository.observeTopicsSelected().stateIn(
             viewModelScope,
@@ -58,6 +72,7 @@ class InterestsViewModel(
             emptySet()
         )
 
+    /** Selected people, shared while subscribed and initially empty. */
     val selectedPeople =
         interestsRepository.observePeopleSelected().stateIn(
             viewModelScope,
@@ -65,6 +80,7 @@ class InterestsViewModel(
             emptySet()
         )
 
+    /** Selected publications, shared while subscribed and initially empty. */
     val selectedPublications =
         interestsRepository.observePublicationSelected().stateIn(
             viewModelScope,
@@ -76,18 +92,27 @@ class InterestsViewModel(
         refreshAll()
     }
 
+    /**
+     * Toggles [topic] in the repository from a view-model coroutine.
+     */
     fun toggleTopicSelection(topic: TopicSelection) {
         viewModelScope.launch {
             interestsRepository.toggleTopicSelection(topic)
         }
     }
 
+    /**
+     * Toggles [person] in the repository from a view-model coroutine.
+     */
     fun togglePersonSelected(person: String) {
         viewModelScope.launch {
             interestsRepository.togglePersonSelected(person)
         }
     }
 
+    /**
+     * Toggles [publication] in the repository from a view-model coroutine.
+     */
     fun togglePublicationSelected(publication: String) {
         viewModelScope.launch {
             interestsRepository.togglePublicationSelected(publication)
@@ -123,12 +148,19 @@ class InterestsViewModel(
     }
 
     /**
-     * Factory for InterestsViewModel that takes PostsRepository as a dependency
+     * Provides factories for [InterestsViewModel] with an [InterestsRepository] dependency.
      */
     companion object {
+        /**
+         * Returns a factory that creates view models backed by [interestsRepository].
+         */
         fun provideFactory(
             interestsRepository: InterestsRepository,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            /**
+             * Creates an [InterestsViewModel] using the captured repository.
+             * The requested [modelClass] is not inspected.
+             */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return InterestsViewModel(interestsRepository) as T
