@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -21,6 +21,12 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import com.example.jetnews.glance.ui.JetnewsGlanceAppWidget
 
+/**
+ * Receives app-widget broadcasts and delegates widget updates to [JetnewsGlanceAppWidget].
+ *
+ * @constructor Creates the receiver and its widget renderer.
+ */
 class JetnewsGlanceAppWidgetReceiver : GlanceAppWidgetReceiver() {
+    /** Widget implementation used to render and update Jetnews app-widget instances. */
     override val glanceAppWidget: GlanceAppWidget = JetnewsGlanceAppWidget()
 }

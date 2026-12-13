@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -30,7 +30,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 /**
- * [SnackbarHost] that is configured for insets and large screens
+ * A [SnackbarHost] configured for system bar insets and large screens.
+ * Aligns snackbars to the start and limits their width to 550 dp.
+ *
+ * @param hostState State controlling the displayed snackbar and pending messages.
+ * @param modifier Modifier applied before the host's inset, alignment, and width constraints.
+ * @param snackbar Content used to render each snackbar's data.
  */
 @Composable
 fun JetnewsSnackbarHost(

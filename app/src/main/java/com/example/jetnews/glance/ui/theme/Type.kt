@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -20,7 +20,11 @@ package com.example.jetnews.glance.ui.theme
 import androidx.compose.ui.unit.sp
 import androidx.glance.text.TextStyle
 
+/** Base text styles for widget article content; callers supply colors from the widget theme. */
 object JetnewsGlanceTextStyles {
+    /** A 16 sp text style used for article headlines. */
     val bodyLarge = TextStyle(fontSize = 16.sp)
+
+    /** A 12 sp text style used for article metadata. */
     val bodySmall = TextStyle(fontSize = 12.sp)
 }

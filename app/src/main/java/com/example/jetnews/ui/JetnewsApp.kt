@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -35,6 +35,13 @@ import com.example.jetnews.ui.components.AppNavRail
 import com.example.jetnews.ui.theme.JetnewsTheme
 import kotlinx.coroutines.launch
 
+/**
+ * Composes the themed app, its navigation graph, and adaptive destination controls.
+ * Expanded windows use a navigation rail instead of an interactive drawer.
+ *
+ * @param appContainer Supplies repositories to destination view models.
+ * @param widthSizeClass Window width classification used to choose the navigation layout.
+ */
 @Composable
 fun JetnewsApp(
     appContainer: AppContainer,
