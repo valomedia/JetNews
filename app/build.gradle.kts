@@ -266,7 +266,8 @@ val generateApiDocs by tasks.registering(JavaExec::class) {
                 "sourceSetID" to mapOf("scopeId" to "JetNews", "sourceSetName" to "main"),
                 "displayName" to "Android",
                 "sourceRoots" to listOf(file("src/main/java").absolutePath),
-                "classpath" to (compile.libraries.files + android.bootClasspath)
+                "classpath" to (compile.libraries.files +
+                    androidComponents.sdkComponents.bootClasspath.get().map { it.asFile })
                     .map { it.absolutePath }.sorted(),
                 "documentedVisibilities" to listOf("PUBLIC", "PROTECTED"),
                 "reportUndocumented" to true,
