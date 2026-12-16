@@ -3,7 +3,7 @@
 ## Commands
 
 - `gradle :wrapper` - install gradle wrapper.
-- `./gradle build` 
+- `./gradlew build` - build the project.
 
 ## Testing
 

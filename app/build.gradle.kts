@@ -15,7 +15,6 @@
  * limitations under the License.
  */
 
-import com.android.build.gradle.internal.tasks.factory.dependsOn
 import groovy.json.JsonOutput
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
@@ -37,7 +36,6 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.serialization)
 }
@@ -132,10 +130,10 @@ android {
     sourceSets {
         val sharedTestDir = "src/sharedTest/java"
         getByName("test") {
-            java.srcDir(sharedTestDir)
+            kotlin.directories += sharedTestDir
         }
         getByName("androidTest") {
-            java.srcDir(sharedTestDir)
+            kotlin.directories += sharedTestDir
         }
     }
 
@@ -154,8 +152,10 @@ android {
         excludes += "/META-INF/AL2.0"
         excludes += "/META-INF/LGPL2.1"
     }
+}
 
-    project.tasks.preBuild.dependsOn(":wrapper")
+tasks.named("preBuild") {
+    dependsOn(":wrapper")
 }
 
 kotlin {
@@ -266,7 +266,8 @@ val generateApiDocs by tasks.registering(JavaExec::class) {
                 "sourceSetID" to mapOf("scopeId" to "JetNews", "sourceSetName" to "main"),
                 "displayName" to "Android",
                 "sourceRoots" to listOf(file("src/main/java").absolutePath),
-                "classpath" to (compile.libraries.files + android.bootClasspath)
+                "classpath" to (compile.libraries.files +
+                    androidComponents.sdkComponents.bootClasspath.get().map { it.asFile })
                     .map { it.absolutePath }.sorted(),
                 "documentedVisibilities" to listOf("PUBLIC", "PROTECTED"),
                 "reportUndocumented" to true,
