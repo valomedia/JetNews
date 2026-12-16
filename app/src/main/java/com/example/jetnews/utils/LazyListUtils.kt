@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -20,5 +20,11 @@ package com.example.jetnews.utils
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.derivedStateOf
 
+/**
+ * Whether the list is positioned beyond its initial item or that item's starting offset.
+ * This describes the current position, not whether scrolling is in progress.
+ *
+ * @receiver The lazy list state whose first visible item and scroll offset are inspected.
+ */
 val LazyListState.isScrolled: Boolean
     get() = derivedStateOf { firstVisibleItemIndex > 0 || firstVisibleItemScrollOffset > 0 }.value

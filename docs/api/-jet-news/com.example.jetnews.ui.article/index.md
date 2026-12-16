@@ -1,0 +1,16 @@
+//[JetNews](../../index.md)/[com.example.jetnews.ui.article](index.md)
+
+# Package-level declarations
+
+## Functions
+
+| Name | Summary |
+|---|---|
+| [ArticleScreen](-article-screen.md) | [Android]<br>@Composable<br>fun [ArticleScreen](-article-screen.md)(post: [Post](../com.example.jetnews.model/-post/index.md), isExpandedScreen: Boolean, onBack: () -&gt; Unit, isFavorite: Boolean, onToggleFavorite: () -&gt; Unit, modifier: Modifier = Modifier, lazyListState: LazyListState = rememberLazyListState())<br>Displays a single post with navigation and actions adapted to the screen size. |
+| [PostContent](-post-content.md) | [Android]<br>@Composable<br>fun [PostContent](-post-content.md)(post: [Post](../com.example.jetnews.model/-post/index.md), modifier: Modifier = Modifier, contentPadding: PaddingValues = PaddingValues(0.dp), state: LazyListState = rememberLazyListState())<br>Displays a post's header, metadata, and styled paragraphs in a scrollable column. |
+| [postContentItems](post-content-items.md) | [Android]<br>fun LazyListScope.[postContentItems](post-content-items.md)(post: [Post](../com.example.jetnews.model/-post/index.md))<br>Adds a post's image, title, optional subtitle, metadata, and paragraphs as lazy list items. |
+| [PreviewArticleDrawer](-preview-article-drawer.md) | [Android]<br>@Preview(name = &quot;Article screen&quot;)<br>@Preview(name = &quot;Article screen (dark)&quot;, uiMode = 32)<br>@Preview(name = &quot;Article screen (big font)&quot;, fontScale = 1.5)<br>@Composable<br>fun [PreviewArticleDrawer](-preview-article-drawer.md)()<br>Previews the compact article layout in light, dark, and large-font configurations. |
+| [PreviewArticleNavRail](-preview-article-nav-rail.md) | [Android]<br>@Preview(name = &quot;Article screen navrail&quot;, device = &quot;id:pixel_c&quot;)<br>@Preview(name = &quot;Article screen navrail (dark)&quot;, uiMode = 32, device = &quot;id:pixel_c&quot;)<br>@Preview(name = &quot;Article screen navrail (big font)&quot;, fontScale = 1.5, device = &quot;id:pixel_c&quot;)<br>@Composable<br>fun [PreviewArticleNavRail](-preview-article-nav-rail.md)()<br>Previews the expanded article layout on a tablet in light, dark, and large-font configurations. |
+| [PreviewPost](-preview-post.md) | [Android]<br>@Preview(name = &quot;Post content&quot;)<br>@Preview(name = &quot;Post content (dark)&quot;, uiMode = 32)<br>@Composable<br>fun [PreviewPost](-preview-post.md)()<br>Previews sample post content in light and dark themes. |
+| [sharePost](share-post.md) | [Android]<br>fun [sharePost](share-post.md)(post: [Post](../com.example.jetnews.model/-post/index.md), context: Context)<br>Opens the Android share chooser with a post's URL as plain text and its title as the share title. |
+| [toAnnotatedStringItem](to-annotated-string-item.md) | [Android]<br>fun [Markup](../com.example.jetnews.model/-markup/index.md).[toAnnotatedStringItem](to-annotated-string-item.md)(typography: Typography, codeBlockBackground: Color): AnnotatedString.Range&lt;SpanStyle&gt;<br>Converts markup into a styled text range using its start and end offsets. Link markup is underlined without adding a clickable link annotation. |

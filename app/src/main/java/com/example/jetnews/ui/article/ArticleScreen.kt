@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -70,13 +70,15 @@ import com.example.jetnews.ui.utils.TextSettingsButton
 import kotlinx.coroutines.runBlocking
 
 /**
- * Stateless Article Screen that displays a single post adapting the UI to different screen sizes.
+ * Displays a single post with navigation and actions adapted to the screen size.
  *
- * @param post (state) item to display
- * @param onBack (event) request navigate back
- * @param isFavorite (state) is this item currently a favorite
- * @param onToggleFavorite (event) request that this post toggle it's favorite state
- * @param lazyListState (state) the [LazyListState] for the article content
+ * @param post The post to display.
+ * @param isExpandedScreen Whether to hide the back button and bottom action bar.
+ * @param onBack Requests navigation back when the back button is tapped.
+ * @param isFavorite Whether the post is bookmarked.
+ * @param onToggleFavorite Requests toggling the post's bookmark state.
+ * @param modifier Modifier applied to the screen's outer layout.
+ * @param lazyListState The [LazyListState] for the article content.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -220,10 +222,10 @@ private fun FunctionalityNotAvailablePopup(onDismiss: () -> Unit) {
 }
 
 /**
- * Show a share sheet for a post
+ * Opens the Android share chooser with a post's URL as plain text and its title as the share title.
  *
- * @param post to share
- * @param context Android context to show the share sheet in
+ * @param post The post to share.
+ * @param context Android context used to launch the share chooser.
  */
 fun sharePost(post: Post, context: Context) {
     val intent = Intent(Intent.ACTION_SEND).apply {
@@ -239,6 +241,9 @@ fun sharePost(post: Post, context: Context) {
     )
 }
 
+/**
+ * Previews the compact article layout in light, dark, and large-font configurations.
+ */
 @Preview("Article screen")
 @Preview("Article screen (dark)", uiMode = UI_MODE_NIGHT_YES)
 @Preview("Article screen (big font)", fontScale = 1.5f)
@@ -252,6 +257,9 @@ fun PreviewArticleDrawer() {
     }
 }
 
+/**
+ * Previews the expanded article layout on a tablet in light, dark, and large-font configurations.
+ */
 @Preview("Article screen navrail", device = Devices.PIXEL_C)
 @Preview(
     "Article screen navrail (dark)",

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -38,6 +38,15 @@ import com.example.jetnews.R
 import com.example.jetnews.ui.JetnewsDestinations
 import com.example.jetnews.ui.theme.JetnewsTheme
 
+/**
+ * Displays the Jetnews logo and navigation items for the home and interests destinations.
+ * Only the selected destination shows its label.
+ *
+ * @param currentRoute Route used to determine the selected navigation item.
+ * @param navigateToHome Requests navigation to the home destination.
+ * @param navigateToInterests Requests navigation to the interests destination.
+ * @param modifier Modifier applied to the navigation rail.
+ */
 @Composable
 fun AppNavRail(
     currentRoute: String,
@@ -75,6 +84,9 @@ fun AppNavRail(
     }
 }
 
+/**
+ * Previews the navigation rail with home selected in light and dark themes.
+ */
 @Preview("Drawer contents")
 @Preview("Drawer contents (dark)", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable

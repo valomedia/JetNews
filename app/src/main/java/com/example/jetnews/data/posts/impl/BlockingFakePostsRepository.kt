@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -30,8 +30,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 
 /**
- * Implementation of PostsRepository that returns a hardcoded list of
- * posts with resources synchronously.
+ * Implementation of [PostsRepository] backed by hardcoded posts with drawable resources.
+ * No network requests are made; individual post lookups run on [Dispatchers.IO].
+ * Favorites are stored only in memory for this repository instance.
+ *
+ * @constructor Creates a sample repository with no favorites and no published feed.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class BlockingFakePostsRepository : PostsRepository {
@@ -41,6 +44,13 @@ class BlockingFakePostsRepository : PostsRepository {
 
     private val postsFeed = MutableStateFlow<PostsFeed?>(null)
 
+    /**
+     * Looks up a sample post on [Dispatchers.IO] without changing the observed feed.
+     *
+     * @param postId Identifier to find in the sample feed.
+     * @return The matching post, or [Result.Error] containing [IllegalArgumentException]
+     * when the identifier is `null` or unknown.
+     */
     override suspend fun getPost(postId: String?): Result<Post> {
         return withContext(Dispatchers.IO) {
             val post = posts.allPosts.find { it.id == postId }
@@ -52,14 +62,26 @@ class BlockingFakePostsRepository : PostsRepository {
         }
     }
 
+    /** Returns the sample feed and publishes it to [observePostsFeed]. */
     override suspend fun getPostsFeed(): Result<PostsFeed> {
         postsFeed.update { posts }
         return Result.Success(posts)
     }
 
+    /** Observes the current in-memory favorite post IDs, initially an empty set. */
     override fun observeFavorites(): Flow<Set<String>> = favorites
+
+    /**
+     * Observes the published sample feed, initially `null` until [getPostsFeed] is called.
+     * Observation alone does not load the feed.
+     */
     override fun observePostsFeed(): Flow<PostsFeed?> = postsFeed
 
+    /**
+     * Adds an unfavorited post ID to the in-memory favorites or removes a favorited ID.
+     *
+     * @param postId Identifier to toggle; it need not correspond to a sample post.
+     */
     override suspend fun toggleFavorite(postId: String) {
         favorites.update { it.addOrRemove(postId) }
     }
