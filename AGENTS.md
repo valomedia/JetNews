@@ -25,8 +25,3 @@
 
 - `docs/api/` contains generated api docs,
   do not hand-edit them.
-- AGP uses built-in Kotlin;
-  do not apply `org.jetbrains.kotlin.android` to `:app`.
-- Use `kotlin.directories` for shared Kotlin tests in `test` and `androidTest`.
-- `renovate.json` sets `prConcurrentLimit: 0` to avoid blocking queued updates.
-  Check the Dependency Dashboard's Rate-Limited queue before changing extraction rules.
