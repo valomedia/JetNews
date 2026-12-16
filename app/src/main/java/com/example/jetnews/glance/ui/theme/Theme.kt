@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -22,12 +22,15 @@ import androidx.glance.material3.ColorProviders
 import com.example.jetnews.ui.theme.DarkColors
 import com.example.jetnews.ui.theme.LightColors
 
+/** Jetnews light and dark color providers for widget surfaces, content, and dividers. */
 object JetnewsGlanceColorScheme {
+    /** App color schemes used by the widget on Android versions without dynamic color support. */
     val colors = ColorProviders(
         light = LightColors,
         dark = DarkColors
     )
 
+    /** Day/night divider color derived from the app's on-surface colors at ten percent opacity. */
     val outlineVariant = ColorProvider(
         day = LightColors.onSurface.copy(alpha = 0.1f),
         night = DarkColors.onSurface.copy(alpha = 0.1f)

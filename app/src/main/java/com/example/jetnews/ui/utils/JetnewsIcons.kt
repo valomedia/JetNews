@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -33,6 +33,11 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import com.example.jetnews.R
 
+/**
+ * Displays a thumbs-up action with an accessible add-to-favorites label.
+ *
+ * @param onClick Handles the request to add the current post to favorites.
+ */
 @Composable
 fun FavoriteButton(onClick: () -> Unit) {
     IconButton(onClick) {
@@ -43,6 +48,14 @@ fun FavoriteButton(onClick: () -> Unit) {
     }
 }
 
+/**
+ * Displays the current bookmark state with an accessible bookmark or unbookmark action.
+ * The caller owns the state and updates it in response to [onClick].
+ *
+ * @param isBookmarked Whether the current post is bookmarked.
+ * @param onClick Requests a toggle of the bookmark state.
+ * @param modifier Modifier applied to the toggle button.
+ */
 @Composable
 fun BookmarkButton(
     isBookmarked: Boolean,
@@ -68,6 +81,11 @@ fun BookmarkButton(
     }
 }
 
+/**
+ * Displays a share icon button with an accessible action label.
+ *
+ * @param onClick Handles the request to share the current post.
+ */
 @Composable
 fun ShareButton(onClick: () -> Unit) {
     IconButton(onClick) {
@@ -78,6 +96,11 @@ fun ShareButton(onClick: () -> Unit) {
     }
 }
 
+/**
+ * Displays a text-settings icon button with an accessible action label.
+ *
+ * @param onClick Handles the request to open text settings.
+ */
 @Composable
 fun TextSettingsButton(onClick: () -> Unit) {
     IconButton(onClick) {

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -32,8 +32,20 @@ import com.example.jetnews.ui.home.HomeViewModel
 import com.example.jetnews.ui.interests.InterestsRoute
 import com.example.jetnews.ui.interests.InterestsViewModel
 
+/** Navigation argument and deep-link query key for a preselected home-screen post. */
 const val POST_ID = "postId"
 
+/**
+ * Hosts home and interests destinations and creates their repository-backed view models.
+ * Home deep links can preselect an article using the [POST_ID] argument.
+ *
+ * @param appContainer Supplies the repositories required by each destination.
+ * @param isExpandedScreen Whether destinations should use an expanded layout.
+ * @param modifier Modifier applied to the navigation host.
+ * @param navController Controller used to navigate between destinations.
+ * @param openDrawer Opens the app navigation drawer from a destination.
+ * @param startDestination Route shown when the graph is first entered.
+ */
 @Composable
 fun JetnewsNavGraph(
     appContainer: AppContainer,

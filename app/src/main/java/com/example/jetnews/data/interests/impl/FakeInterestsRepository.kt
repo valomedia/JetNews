@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -28,8 +28,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 
 /**
- * Implementation of InterestRepository that returns a hardcoded list of
+ * Implementation of [InterestsRepository] that returns a hardcoded list of
  * topics, people and publications synchronously.
+ * Selections are stored only in memory for this repository instance.
+ *
+ * @constructor Creates a sample interests repository with no selected interests.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class FakeInterestsRepository : InterestsRepository {
@@ -78,39 +81,60 @@ class FakeInterestsRepository : InterestsRepository {
     private val selectedPeople = MutableStateFlow(setOf<String>())
     private val selectedPublications = MutableStateFlow(setOf<String>())
 
+    /** Returns the sample topic sections without performing I/O. */
     override suspend fun getTopics(): Result<List<InterestSection>> {
         return Result.Success(topics)
     }
 
+    /** Returns the sample list of people without performing I/O. */
     override suspend fun getPeople(): Result<List<String>> {
         return Result.Success(people)
     }
 
+    /** Returns the sample publication names without performing I/O. */
     override suspend fun getPublications(): Result<List<String>> {
         return Result.Success(publications)
     }
 
+    /**
+     * Adds an unselected topic to the in-memory selection or removes a selected topic.
+     *
+     * @param topic Section and topic identifying the selection to toggle.
+     */
     override suspend fun toggleTopicSelection(topic: TopicSelection) {
         selectedTopics.update {
             it.addOrRemove(topic)
         }
     }
 
+    /**
+     * Adds an unselected person to the in-memory selection or removes a selected person.
+     *
+     * @param person Display name identifying the person to toggle.
+     */
     override suspend fun togglePersonSelected(person: String) {
         selectedPeople.update {
             it.addOrRemove(person)
         }
     }
 
+    /**
+     * Adds an unselected publication to the in-memory selection or removes a selected publication.
+     *
+     * @param publication Name identifying the publication to toggle.
+     */
     override suspend fun togglePublicationSelected(publication: String) {
         selectedPublications.update {
             it.addOrRemove(publication)
         }
     }
 
+    /** Observes the current in-memory topic selections, initially an empty set. */
     override fun observeTopicsSelected(): Flow<Set<TopicSelection>> = selectedTopics
 
+    /** Observes the current in-memory person selections, initially an empty set. */
     override fun observePeopleSelected(): Flow<Set<String>> = selectedPeople
 
+    /** Observes the current in-memory publication selections, initially an empty set. */
     override fun observePublicationSelected(): Flow<Set<String>> = selectedPublications
 }

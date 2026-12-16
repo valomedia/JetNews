@@ -1,0 +1,32 @@
+#!/bin/sh
+# Copyright (c) 2026 valo.media GmbH.
+# All rights reserved.
+
+set -eu
+
+# Keep Git's active index, including commit -a, when changing directories.
+GIT_INDEX_FILE=$(git rev-parse --path-format=absolute --git-path index)
+export GIT_INDEX_FILE
+cd "$(git rev-parse --show-toplevel)"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' 0
+trap 'exit 1' HUP INT TERM
+
+# Generate from staged sources and build configuration, not unstaged edits.
+git archive --output="$work/staged.tar" "$(git write-tree)"
+mkdir "$work/tree"
+tar -xf "$work/staged.tar" -C "$work/tree"
+for launcher in gradlew gradle/wrapper/gradle-wrapper.jar; do
+    cp -p "$launcher" "$work/tree/$launcher"
+done
+(
+    unset $(git rev-parse --local-env-vars)
+    cd "$work/tree"
+    ./gradlew :app:apiDocs -x :wrapper
+)
+
+# Generated documentation is replaced in both the worktree and active index.
+rm -rf docs/api
+mkdir -p docs
+cp -R "$work/tree/docs/api" docs/api
+git add --all -- docs/api

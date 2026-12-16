@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -25,8 +25,18 @@ import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSiz
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import com.example.jetnews.JetnewsApplication
 
+/**
+ * Android entry activity that hosts the adaptive, edge-to-edge JetNews Compose UI.
+ *
+ * @constructor Creates the activity before Android invokes [onCreate].
+ */
 class MainActivity : ComponentActivity() {
 
+    /**
+     * Enables edge-to-edge rendering and installs the app content with its current window size.
+     *
+     * @param savedInstanceState Previously saved activity state passed to the superclass.
+     */
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
