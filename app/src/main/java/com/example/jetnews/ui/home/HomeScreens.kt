@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -118,7 +118,23 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.runBlocking
 
 /**
- * The home screen displaying the feed along with an article details.
+ * Displays the home feed alongside the selected article's details.
+ * Includes loading, refresh and error handling for the feed.
+ *
+ * @param uiState Feed, selected article, bookmarks, search text and loading or error state.
+ * @param showTopAppBar Whether to show the top app bar instead of the expanded search field.
+ * @param onToggleFavorite Requests toggling the bookmark for a post ID.
+ * @param onSelectPost Reports the ID of a tapped article.
+ * @param onRefreshPosts Requests reloading the feed.
+ * @param onErrorDismiss Reports the ID of an error whose snackbar has been dismissed.
+ * @param onInteractWithList Reports pointer input in the feed.
+ * @param onInteractWithDetail Reports pointer input with the displayed article's ID.
+ * @param openDrawer Requests opening the navigation drawer.
+ * @param homeListLazyListState Scroll state for the feed.
+ * @param articleDetailLazyListStates Scroll states keyed by every selectable article's ID.
+ * @param snackbarHostState Host state used to show errors and retry actions.
+ * @param modifier Modifier applied to the screen scaffold.
+ * @param onSearchInputChanged Reports edited search text or an empty string on search submission.
  */
 @Composable
 fun HomeFeedWithArticleDetailsScreen(
@@ -224,7 +240,20 @@ private fun Modifier.notifyInput(block: () -> Unit): Modifier =
     }
 
 /**
- * The home screen displaying just the article feed.
+ * Displays only the home article feed with loading, refresh and error handling.
+ *
+ * @param uiState Feed, bookmarks and loading or error state.
+ * @param showTopAppBar Whether to show the top app bar instead of the expanded search field.
+ * @param onToggleFavorite Requests toggling the bookmark for a post ID.
+ * @param onSelectPost Reports the ID of a tapped article.
+ * @param onRefreshPosts Requests reloading the feed.
+ * @param onErrorDismiss Reports the ID of an error whose snackbar has been dismissed.
+ * @param openDrawer Requests opening the navigation drawer.
+ * @param homeListLazyListState Scroll state for the feed.
+ * @param snackbarHostState Host state used to show errors and retry actions.
+ * @param modifier Modifier applied to the screen scaffold.
+ * @param searchInput Text shown in the expanded search field, separate from [uiState].
+ * @param onSearchInputChanged Reports edited search text or an empty string on search submission.
  */
 @Composable
 fun HomeFeedScreen(
@@ -718,6 +747,9 @@ private fun HomeTopAppBar(
     )
 }
 
+/**
+ * Previews the feed with expanded search and no top app bar in light, dark and large-font modes.
+ */
 @Preview("Home list drawer screen")
 @Preview("Home list drawer screen (dark)", uiMode = UI_MODE_NIGHT_YES)
 @Preview("Home list drawer screen (big font)", fontScale = 1.5f)
@@ -750,6 +782,9 @@ fun PreviewHomeListDrawerScreen() {
     }
 }
 
+/**
+ * Previews the feed with a top app bar on a Nexus 7 in light, dark and large-font modes.
+ */
 @Preview("Home list navrail screen", device = Devices.NEXUS_7_2013)
 @Preview(
     "Home list navrail screen (dark)",
@@ -786,6 +821,9 @@ fun PreviewHomeListNavRailScreen() {
     }
 }
 
+/**
+ * Previews the feed beside article details on a Pixel C in light, dark and large-font modes.
+ */
 @Preview("Home list detail screen", device = Devices.PIXEL_C)
 @Preview("Home list detail screen (dark)", uiMode = UI_MODE_NIGHT_YES, device = Devices.PIXEL_C)
 @Preview("Home list detail screen (big font)", fontScale = 1.5f, device = Devices.PIXEL_C)

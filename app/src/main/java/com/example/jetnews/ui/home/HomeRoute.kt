@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -78,8 +78,8 @@ fun HomeRoute(
  * @param onRefreshPosts (event) request a refresh of posts
  * @param onErrorDismiss (event) error message was shown
  * @param onInteractWithFeed (event) indicate that the feed was interacted with
- * @param onInteractWithArticleDetails (event) indicate that the article details were interacted
- * with
+ * @param onInteractWithArticleDetails (event) report interaction with the article identified by ID
+ * @param onSearchInputChanged (event) report the updated search field text
  * @param openDrawer (event) request opening the app drawer
  * @param snackbarHostState (state) state for the [Scaffold] component on this screen
  */

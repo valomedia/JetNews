@@ -27,6 +27,13 @@
       "description": "Review Android SDK compatibility and target-SDK behavior changes before merging.",
       "matchDatasources": ["custom.android-api"],
       "automerge": false
+    },
+    {
+      "description": "Automerge stable minor updates when CI passes.",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": ">=1.0.0",
+      "automerge": true,
+      "automergeType": "pr"
     }
   ]
 }
