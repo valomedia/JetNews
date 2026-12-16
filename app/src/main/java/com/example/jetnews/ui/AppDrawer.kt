@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -41,6 +41,16 @@ import androidx.compose.ui.unit.dp
 import com.example.jetnews.R
 import com.example.jetnews.ui.theme.JetnewsTheme
 
+/**
+ * Displays the JetNews navigation drawer with home and interests destinations.
+ * Selecting a destination invokes its navigation callback and then closes the drawer.
+ *
+ * @param currentRoute Route used to highlight the selected destination.
+ * @param navigateToHome Opens the home destination.
+ * @param navigateToInterests Opens the interests destination.
+ * @param closeDrawer Closes the drawer after a destination is selected.
+ * @param modifier Modifier applied to the drawer sheet.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppDrawer(
@@ -88,6 +98,7 @@ private fun JetNewsLogo(modifier: Modifier = Modifier) {
     }
 }
 
+/** Previews the navigation drawer with home selected in light and dark themes. */
 @Preview("Drawer contents")
 @Preview("Drawer contents (dark)", uiMode = UI_MODE_NIGHT_YES)
 @Composable

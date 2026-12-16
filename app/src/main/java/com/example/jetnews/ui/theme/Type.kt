@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -33,6 +33,7 @@ private val Montserrat = FontFamily(
     Font(R.font.montserrat_medium, FontWeight.W500)
 )
 
+/** Base Montserrat text style with no font padding and centered, untrimmed line height. */
 @Suppress("DEPRECATION")
 val defaultTextStyle = TextStyle(
     fontFamily = Montserrat,
@@ -45,6 +46,7 @@ val defaultTextStyle = TextStyle(
     )
 )
 
+/** Material type scale based on [defaultTextStyle], with heading and paragraph line breaking. */
 val JetnewsTypography = Typography(
     displayLarge = defaultTextStyle.copy(
         fontSize = 57.sp, lineHeight = 64.sp, letterSpacing = (-0.25).sp

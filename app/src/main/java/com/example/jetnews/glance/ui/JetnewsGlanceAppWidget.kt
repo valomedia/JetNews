@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -58,9 +58,24 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * App widget showing the highlighted and recommended articles from the application's repository.
+ * Observes feed and bookmark changes and adapts article layouts to the widget width.
+ *
+ * @constructor Creates a widget renderer using the application's repositories.
+ */
 class JetnewsGlanceAppWidget : GlanceAppWidget() {
+    /** Renders content for the exact dimensions supplied by the widget host. */
     override val sizeMode: SizeMode = SizeMode.Exact
 
+    /**
+     * Loads the initial feed and bookmarks, then provides content that observes repository updates.
+     * Bookmark actions toggle repository favorites through the composition's coroutine scope.
+     * Android versions before Android 12 use the custom Jetnews light and dark colors.
+     *
+     * @param context Context whose application context must be a [JetnewsApplication].
+     * @param id Identifier of the widget instance receiving this content.
+     */
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val application = context.applicationContext as JetnewsApplication
         val postsRepository = application.container.postsRepository
@@ -125,6 +140,11 @@ class JetnewsGlanceAppWidget : GlanceAppWidget() {
         }
     }
 
+    /**
+     * Displays the Jetnews logo and wordmark using the widget theme's colors.
+     *
+     * @param modifier Modifiers applied to the header row before its built-in padding.
+     */
     @Composable
     fun Header(modifier: GlanceModifier) {
         Row(
@@ -148,6 +168,15 @@ class JetnewsGlanceAppWidget : GlanceAppWidget() {
         }
     }
 
+    /**
+     * Displays articles in the supplied order with dividers between them.
+     * Each article uses the layout selected from the current widget width.
+     *
+     * @param modifier Modifiers applied to the scrolling article list.
+     * @param posts Articles to display; an empty list renders no article rows.
+     * @param bookmarks IDs of currently bookmarked articles.
+     * @param onToggleBookmark Callback receiving the ID of an article whose bookmark is toggled.
+     */
     @Composable
     fun Body(
         modifier: GlanceModifier,

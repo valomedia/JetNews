@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025.
+ * Copyright (c) 2020-2026.
  * The Android Open Source Project, valo.media GmbH
  * All rights reserved.
  *
@@ -20,6 +20,13 @@ package com.example.jetnews.data.interests
 import com.example.jetnews.data.Result
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * A named group of related topics offered on the interests screen.
+ *
+ * @constructor Groups topic labels under a section heading.
+ * @property title Section heading used to identify the group in a [TopicSelection].
+ * @property interests Ordered topic labels available within the section.
+ */
 data class InterestSection(val title: String, val interests: List<String>)
 
 /**
@@ -43,17 +50,23 @@ interface InterestsRepository {
     suspend fun getPublications(): Result<List<String>>
 
     /**
-     * Toggle between selected and unselected
+     * Toggle between selected and unselected for a topic within its section.
+     *
+     * @param topic Section and topic identifying the selection to toggle.
      */
     suspend fun toggleTopicSelection(topic: TopicSelection)
 
     /**
-     * Toggle between selected and unselected
+     * Toggle between selected and unselected for a person.
+     *
+     * @param person Person's display name identifying the selection to toggle.
      */
     suspend fun togglePersonSelected(person: String)
 
     /**
-     * Toggle between selected and unselected
+     * Toggle between selected and unselected for a publication.
+     *
+     * @param publication Publication name identifying the selection to toggle.
      */
     suspend fun togglePublicationSelected(publication: String)
 
@@ -73,4 +86,12 @@ interface InterestsRepository {
     fun observePublicationSelected(): Flow<Set<String>>
 }
 
+/**
+ * Identifies a topic selection within a particular interest section.
+ * The same topic label in different sections represents distinct selections.
+ *
+ * @constructor Creates a selection key from a section heading and topic label.
+ * @property section Heading of the section containing the topic.
+ * @property topic Topic label within that section.
+ */
 data class TopicSelection(val section: String, val topic: String)
