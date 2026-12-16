@@ -40,6 +40,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Release acceptance checks are absent from ordinary test APKs and connectedCheck/CI.
+val releaseTests = providers.gradleProperty("releaseTests").map { it == "true" }.orElse(false)
+
 android {
     compileSdk = 37
     // SDK 37 is published as android-37.0 rather than android-37.
@@ -134,6 +137,9 @@ android {
         }
         getByName("androidTest") {
             kotlin.directories += sharedTestDir
+            if (releaseTests.get()) {
+                kotlin.directories += "src/releaseTest/java"
+            }
         }
     }
 
@@ -216,6 +222,11 @@ dependencies {
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.compose.ui.test)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    if (releaseTests.get()) {
+        androidTestImplementation(libs.androidx.compose.ui.test.junit4.accessibility)
+        // ATF exposes ImmutableList in its API but declares Guava as a runtime dependency.
+        androidTestImplementation(libs.guava)
+    }
 
     // Unit and Robolectric test dependencies
     testImplementation(libs.junit)

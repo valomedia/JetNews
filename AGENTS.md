@@ -8,7 +8,13 @@
 ## Testing
 
 - `./gradlew :app:testDebugUnitTest` - run normal test suite.
-- `./gradlew connectedCheck` - run instrumented test
+- `./gradlew connectedCheck` - run ordinary instrumented tests.
+- `./gradlew :app:assembleDebugAndroidTest -PreleaseTests=true` - compile the opt-in release suite without a device.
+- `bash tools/release-tests.sh --disposable-emulator SERIAL` - run the manual release visual matrix on an API 34+ emulator.
+  This clears Jetnews app data and temporarily changes device settings.
+  See `docs/release-tests.md` for prerequisites and screenshot/contrast review.
+  Keep `app/src/releaseTest` and its opt-in flag out of CI;
+  ordinary tests cover functionality, release tests cover rendering.
 
 ## Architecture
 
