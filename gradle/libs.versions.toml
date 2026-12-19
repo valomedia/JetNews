@@ -16,6 +16,7 @@ coilCompose = "2.7.0"
 ktor = "3.6.2"
 coroutines = "1.11.0"
 gradle-versions = "0.53.0"
+guava = "31.0.1-android"
 dokka = "2.3.0"
 junit = "4.13.2"
 kotlin = "2.2.21"
@@ -39,6 +40,7 @@ androidx-compose-materialWindow = { module = "androidx.compose.material3:materia
 androidx-compose-runtime-livedata = { module = "androidx.compose.runtime:runtime-livedata" }
 androidx-compose-ui-test = { module = "androidx.compose.ui:ui-test" }
 androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+androidx-compose-ui-test-junit4-accessibility = { module = "androidx.compose.ui:ui-test-junit4-accessibility" }
 androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
@@ -58,6 +60,7 @@ androidx-test-rules = { module = "androidx.test:rules", version.ref = "androidx-
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidx-test" }
 androidx-window = { module = "androidx.window:window", version.ref = "androidx-window" }
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
 junit = { module = "junit:junit", version.ref = "junit" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlin-stdlib" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }

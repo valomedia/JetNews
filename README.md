@@ -155,3 +155,17 @@ UI tests can be run on device/emulators or on JVM with Robolectric.
 
 * To run Instrumented tests use the "Instrumented tests" run configuration or run the `./gradlew connectedCheck` command.
 * To run tests with Robolectric use the "Robolectric tests" run configuration or run the `./gradlew testDebug` command.
+
+### Manual release visual checks
+
+Before release, run the separate [release visual suite](docs/release-tests.md)
+on a disposable API 34+ emulator:
+
+```shell
+bash tools/release-tests.sh --disposable-emulator emulator-5554
+```
+
+It audits portrait/landscape and light/dark appearances at 720 × 1280 px, 320 dpi,
+with default font scale, layout assertions, WCAG AA contrast screening and screenshots.
+Review the resulting evidence before sign-off.
+The suite is opt-in and excluded from ordinary test APKs and CI.
